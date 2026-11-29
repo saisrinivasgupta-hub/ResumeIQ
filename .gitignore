@@ -1,0 +1,53 @@
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Environment variables & API keys
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# Uploaded resumes & user files
+uploads/
+backend/uploads/
+resumes/
+*.pdf
+*.doc
+*.docx
+
+# SQLite database files
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.db-shm
+*.db-wal
+backend/database/*.db
+backend/database/*.sqlite*
+
+# Python cache & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.coverage
+
+# Temporary, log, and OS files
+*.tmp
+*.temp
+*.bak
+*.log
+tmp/
+temp/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor / IDE settings
+.vscode/
+.idea/

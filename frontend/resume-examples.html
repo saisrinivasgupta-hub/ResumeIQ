@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Curated Resume Examples Library for students and freshers in ResumeIQ.">
+  <title>Resume Examples Library – ResumeIQ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/career-tools.css">
+</head>
+<body class="dashboard-body">
+  <a class="skip-link" href="#ex-main">Skip to resume examples</a>
+  <div class="app-shell">
+    <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+    <aside class="sidebar" id="ex-sidebar" aria-label="Dashboard navigation">
+      <div class="sidebar-header">
+        <a href="index.html" class="brand"><span class="brand-name">Resume<span class="brand-accent">IQ</span></span></a>
+        <button type="button" class="sidebar-close" id="sidebar-close" aria-label="Close navigation sidebar">&times;</button>
+      </div>
+      <nav class="sidebar-nav"></nav>
+      <div class="sidebar-footer">
+        <a href="index.html" class="sidebar-home-link"><span data-i18n="nav.backHome">Back to Landing Page</span></a>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header class="dash-header">
+        <div class="dash-header-left">
+          <button type="button" class="sidebar-toggle" id="sidebar-toggle" aria-controls="ex-sidebar" aria-expanded="false" aria-label="Open navigation sidebar">☰</button>
+          <div>
+            <h1 class="dash-header-title" data-i18n="nav.examples">Resume Examples Library</h1>
+            <p class="dash-header-subtitle">Structured templates &amp; inspiration — replace placeholders with your real experience</p>
+          </div>
+        </div>
+        <div class="dash-header-right">
+          <a href="resume-builder.html" class="btn btn-primary btn-sm">Open Resume Builder</a>
+        </div>
+      </header>
+
+      <main class="dash-main" id="ex-main">
+        <div class="ct-note" role="note">
+          <span><strong>Template Inspiration Only:</strong> These examples illustrate clean formatting and bullet structure. Never submit example projects or metrics as your own — always customize with your truthful work.</span>
+        </div>
+
+        <div class="ct-card" style="margin-bottom:20px; display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between;">
+          <div>
+            <label for="ex-category" style="font-weight:700; font-size:0.88rem; margin-right:10px;">Choose Category:</label>
+            <select id="ex-category" style="padding:8px 12px; border-radius:8px; border:1px solid var(--border-strong);"></select>
+          </div>
+          <div style="min-width:220px; flex:1; max-width:320px;">
+            <label for="ex-search" class="sr-only">Search resume examples</label>
+            <input type="search" id="ex-search" placeholder="Search role or skill…" style="width:100%; padding:8px 12px; border-radius:8px; border:1px solid var(--border-strong);">
+          </div>
+        </div>
+
+        <div id="ex-display" class="ct-card"></div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/platform.js"></script>
+  <script src="js/resume-examples.js"></script>
+</body>
+</html>

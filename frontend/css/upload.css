@@ -1,0 +1,374 @@
+/* ================================
+   ResumeIQ Upload Page Styles
+   Reuses tokens & layout from style.css and dashboard.css
+   ================================ */
+
+.upload-layout {
+  display: grid;
+  grid-template-columns: 1.35fr 0.85fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.upload-card {
+  display: grid;
+  gap: 22px;
+  padding: 28px;
+}
+
+.upload-card-head {
+  display: grid;
+  gap: 6px;
+}
+
+.upload-card-head .demo-badge {
+  justify-self: start;
+}
+
+.upload-heading {
+  margin: 4px 0 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.upload-subheading {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+/* Drag & Drop Zone */
+.drop-zone {
+  border: 2px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-muted);
+  padding: 42px 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.drop-zone:hover,
+.drop-zone:focus-visible {
+  border-color: var(--accent-blue);
+  background-color: #f8fbff;
+  outline: none;
+}
+
+.drop-zone:focus-visible {
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+}
+
+.drop-zone.is-dragover {
+  border-color: var(--accent-violet);
+  background-color: var(--accent-violet-soft);
+}
+
+.drop-zone.has-error {
+  border-color: #dc2626;
+  background-color: #fef2f2;
+}
+
+.drop-zone-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: var(--radius-md);
+  background-color: var(--accent-blue-soft);
+  color: var(--accent-blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
+}
+
+.drop-zone.is-dragover .drop-zone-icon {
+  background-color: #ffffff;
+  color: var(--accent-violet);
+}
+
+.drop-zone-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.drop-zone-hint {
+  margin: 0 0 6px;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+/* Alert Boxes */
+.alert-box {
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  font-size: 0.9rem;
+}
+
+.alert-box[hidden] {
+  display: none;
+}
+
+.alert-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+}
+
+.alert-error svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.alert-error p {
+  margin: 0;
+}
+
+.alert-success {
+  display: grid;
+  gap: 10px;
+  background-color: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  color: #166534;
+}
+
+.alert-success-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.alert-success-head h3 {
+  margin: 0;
+  font-size: 1rem;
+  color: #14532d;
+}
+
+.alert-success p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #166534;
+}
+
+.alert-success-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+/* Selected File Card */
+.selected-file-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 18px;
+  background-color: var(--bg-muted);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+}
+
+.selected-file-card[hidden] {
+  display: none;
+}
+
+.selected-file-main {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  flex: 1;
+}
+
+.pdf-icon-badge {
+  width: 48px;
+  height: 52px;
+  border-radius: var(--radius-sm);
+  background-color: var(--accent-violet-soft);
+  color: var(--accent-violet);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.pdf-icon-badge span {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.selected-file-info {
+  min-width: 0;
+  display: grid;
+  gap: 5px;
+}
+
+.selected-file-name {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.selected-file-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.825rem;
+  color: var(--text-secondary);
+}
+
+.meta-sep {
+  color: var(--text-muted);
+}
+
+.selected-file-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-danger-text {
+  color: #b91c1c;
+}
+
+.btn-danger-text:hover {
+  background-color: #fef2f2;
+  color: #991b1b;
+}
+
+/* Primary Submit Row & Spinner */
+.upload-submit-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  padding-top: 6px;
+}
+
+.upload-requirement-note {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.btn[disabled] {
+  opacity: 0.78;
+  cursor: wait;
+  transform: none;
+}
+
+.btn-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: resumeiq-spin 0.7s linear infinite;
+}
+
+.btn-spinner[hidden] {
+  display: none;
+}
+
+@keyframes resumeiq-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Right Column: Tips & Privacy */
+.upload-aside {
+  display: grid;
+  gap: 20px;
+}
+
+.aside-card {
+  padding: 24px;
+  display: grid;
+  gap: 14px;
+}
+
+.aside-card-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.aside-card-head h2 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.tips-list {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 10px;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.privacy-card {
+  background-color: var(--bg-surface);
+  border-left: 3px solid var(--accent-violet);
+}
+
+.privacy-text {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 992px) {
+  .upload-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .upload-card,
+  .aside-card {
+    padding: 20px;
+  }
+
+  .drop-zone {
+    padding: 32px 18px;
+  }
+
+  .selected-file-card {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .selected-file-actions {
+    justify-content: flex-start;
+  }
+
+  .upload-submit-row .btn-primary {
+    width: 100%;
+  }
+}

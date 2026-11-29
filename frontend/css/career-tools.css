@@ -1,0 +1,201 @@
+/* =========================================================
+   ResumeIQ Shared Career Tools Styles (Stage 4 & 5)
+   ========================================================= */
+
+.ct-stack {
+  display: grid;
+  gap: 20px;
+}
+
+.ct-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.ct-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.ct-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: 22px;
+  box-shadow: var(--shadow-sm);
+}
+
+.ct-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: var(--accent-blue-soft);
+  border: 1px solid color-mix(in srgb, var(--accent-blue) 28%, transparent);
+  color: var(--text-primary);
+  font-size: 0.85rem;
+  line-height: 1.5;
+  margin-bottom: 18px;
+}
+
+.ct-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ct-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.ct-field {
+  display: grid;
+  gap: 5px;
+}
+
+.ct-field-full {
+  grid-column: 1 / -1;
+}
+
+.ct-field label {
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.ct-field input,
+.ct-field select,
+.ct-field textarea {
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--input-bg);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.88rem;
+}
+
+.ct-field textarea {
+  min-height: 92px;
+  resize: vertical;
+}
+
+/* Kanban Board */
+.ct-kanban {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(220px, 1fr));
+  gap: 14px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+}
+
+.ct-kanban-col {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 12px;
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ct-kanban-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.ct-kanban-item {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 12px;
+  display: grid;
+  gap: 6px;
+}
+
+.ct-kanban-item strong {
+  font-size: 0.88rem;
+  color: var(--text-primary);
+}
+
+.ct-kanban-item span {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+/* Preview Document */
+.ct-doc-preview {
+  background: #ffffff;
+  color: #1e293b;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 28px;
+  min-height: 360px;
+  white-space: pre-wrap;
+  line-height: 1.65;
+  font-size: 0.9rem;
+}
+
+/* Progress Bar */
+.ct-progress-track {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  overflow: hidden;
+}
+
+.ct-progress-fill {
+  height: 100%;
+  background: var(--accent-gradient);
+  width: 0%;
+  transition: width 320ms ease;
+}
+
+/* Badges */
+.ct-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  background: var(--accent-blue-soft);
+  color: var(--accent-blue);
+}
+
+.ct-badge-ok { background: var(--success-bg); color: var(--success-text); }
+.ct-badge-warn { background: var(--warn-bg); color: var(--warn-text); }
+
+/* Print support */
+@media print {
+  body * { visibility: hidden; }
+  .ct-printable, .ct-printable * { visibility: visible; }
+  .ct-printable {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    border: none !important;
+    box-shadow: none !important;
+  }
+}
+
+@media (max-width: 960px) {
+  .ct-grid-2,
+  .ct-grid-3,
+  .ct-form-grid {
+    grid-template-columns: 1fr;
+  }
+}

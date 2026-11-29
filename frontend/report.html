@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AI Resume Analysis Report – ResumeIQ">
+  <title>Resume Analysis Report – ResumeIQ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/report.css">
+  <link rel="stylesheet" href="css/theme.css">
+</head>
+<body class="dashboard-body">
+  <a class="skip-link" href="#report-main">Skip to resume report</a>
+
+  <div class="app-shell">
+    <!-- Mobile Sidebar Backdrop -->
+    <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="report-sidebar" aria-label="Dashboard navigation">
+      <div class="sidebar-header">
+        <a href="index.html" class="brand" aria-label="ResumeIQ Landing Page">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="3" y="2.5" width="14" height="19" rx="2.5" stroke="currentColor" stroke-width="2"/>
+              <path d="M7 8H13M7 12H13M7 16H10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="17.5" cy="17.5" r="4" fill="#6D28D9" stroke="#FFFFFF" stroke-width="1.5"/>
+              <path d="M16 17.5L17 18.5L19.2 16.3" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="brand-name">Resume<span class="brand-accent">IQ</span></span>
+        </a>
+
+        <button
+          type="button"
+          class="sidebar-close"
+          id="sidebar-close"
+          aria-label="Close navigation sidebar"
+        >
+          &times;
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <p class="sidebar-label">Workspace</p>
+        <ul class="sidebar-menu">
+          <li>
+            <a href="dashboard.html" class="sidebar-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="9" rx="1"/>
+                <rect x="14" y="3" width="7" height="5" rx="1"/>
+                <rect x="14" y="12" width="7" height="9" rx="1"/>
+                <rect x="3" y="16" width="7" height="5" rx="1"/>
+              </svg>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li>
+            <a href="analyze.html" class="sidebar-link is-active">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="12" y1="18" x2="12" y2="12"/>
+                <line x1="9" y1="15" x2="15" y2="15"/>
+              </svg>
+              <span>Analyze Resume</span>
+            </a>
+          </li>
+          <li>
+            <a href="skills-gap.html" class="sidebar-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/>
+                <circle cx="12" cy="12" r="4"/>
+              </svg>
+              <span>Skills Gap Analysis</span>
+            </a>
+          </li>
+          <li>
+            <a href="job-match.html" class="sidebar-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="16" rx="2"/>
+                <path d="M7 9h10"/>
+                <path d="M7 13h6"/>
+              </svg>
+              <span>Job Description Match</span>
+            </a>
+          </li>
+          <li>
+            <a href="job-recommendations.html" class="sidebar-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="7" width="20" height="14" rx="2"/>
+                <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>
+              </svg>
+              <span>Job Recommendations</span>
+            </a>
+          </li>
+          <li>
+            <a href="resume-improvement.html" class="sidebar-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 20h9"/>
+                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+              </svg>
+              <span>Resume Improvement</span>
+            </a>
+          </li>
+          <li>
+            <a href="resume-builder.html" class="sidebar-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="16" y1="13" x2="8" y2="13"/>
+                <line x1="16" y1="17" x2="8" y2="17"/>
+                <polyline points="10 9 9 9 8 9"/>
+              </svg>
+              <span>Resume Builder</span>
+            </a>
+          </li>
+          <li>
+            <a href="resume-history.html" class="sidebar-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+              </svg>
+              <span>Resume History</span>
+            </a>
+          </li>
+        </ul>
+
+        <p class="sidebar-label">Account</p>
+        <ul class="sidebar-menu">
+          <li>
+            <a href="dashboard.html#profile" class="sidebar-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                <circle cx="12" cy="7" r="4"/>
+              </svg>
+              <span>Profile</span>
+            </a>
+          </li>
+          <li>
+            <a href="dashboard.html#settings" class="sidebar-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+              </svg>
+              <span>Settings</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="index.html" class="sidebar-home-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 18l-6-6 6-6"/>
+          </svg>
+          <span>Back to Landing Page</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Workspace Area -->
+    <div class="workspace">
+      <header class="dash-header">
+        <div class="dash-header-left">
+          <button
+            type="button"
+            class="sidebar-toggle"
+            id="sidebar-toggle"
+            aria-controls="report-sidebar"
+            aria-expanded="false"
+            aria-label="Open navigation sidebar"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <line x1="3" y1="12" x2="21" y2="12"/>
+              <line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+          <div class="dash-welcome">
+            <h1 class="dash-title">Resume Analysis Report</h1>
+            <p class="dash-subtitle" id="report-subtitle">AI evaluation based on your extracted PDF resume text.</p>
+          </div>
+        </div>
+
+        <div class="dash-header-right">
+          <a href="resume-history.html" class="btn btn-outline btn-sm" id="back-to-history-btn">Back to History</a>
+          <a href="preview.html" class="btn btn-outline btn-sm">Back to Resume Preview</a>
+          <a href="analyze.html" class="btn btn-primary btn-sm">Analyze Another Resume</a>
+        </div>
+      </header>
+
+      <main class="dash-main" id="report-main">
+        <!-- 1. Empty State (no extracted PDF in sessionStorage) -->
+        <section class="card empty-state" id="report-empty" hidden>
+          <h2 class="empty-title">No extracted resume text found</h2>
+          <p class="empty-text">
+            Please upload a PDF resume first so ResumeIQ can extract its text and generate an analysis report.
+          </p>
+          <div class="empty-actions">
+            <a href="analyze.html" class="btn btn-primary">Analyze a Resume</a>
+            <a href="dashboard.html" class="btn btn-outline">Back to Dashboard</a>
+          </div>
+        </section>
+
+        <!-- 2. Loading State -->
+        <section class="card report-state-card" id="report-loading" hidden aria-live="polite">
+          <div class="report-loader" aria-hidden="true"></div>
+          <h2 class="report-state-title">Analyzing Your Resume with AI...</h2>
+          <p class="report-state-text">
+            Evaluating structure, skills, projects, education, and clarity against ResumeIQ's transparent 100-point rubric.
+          </p>
+        </section>
+
+        <!-- 3. Error State -->
+        <section class="card report-state-card report-error-card" id="report-error" role="alert" hidden>
+          <div class="error-badge-icon" aria-hidden="true">!</div>
+          <h2 class="report-state-title" id="report-error-title">Analysis Could Not Be Completed</h2>
+          <p class="report-state-text" id="report-error-message"></p>
+          <div class="report-setup-hint" id="report-setup-hint" hidden>
+            <strong>Setup Help:</strong> Open <code>backend/.env</code> (copy from <code>backend/.env.example</code>),
+            set <code>AI_API_KEY=your_real_gemini_api_key</code>, and restart <code>python app.py</code>.
+          </div>
+          <div class="empty-actions">
+            <button type="button" class="btn btn-primary" id="retry-analysis-btn">Retry Analysis</button>
+            <a href="preview.html" class="btn btn-outline">Back to Resume Preview</a>
+            <a href="analyze.html" class="btn btn-ghost">Analyze Another Resume</a>
+          </div>
+        </section>
+
+        <!-- 4. Populated Report Content -->
+        <div class="report-content" id="report-content" hidden>
+          <!-- Always-Visible Demo Mode Banner -->
+          <div class="demo-mode-banner" id="demo-mode-banner" role="status" hidden>
+            <span class="demo-mode-pill" id="demo-mode-pill">DEMO MODE — Simulated Results</span>
+            <p id="demo-mode-banner-text">
+              These scores, skills, and suggestions are simulated placeholder data for UI testing only — not real AI analysis.
+            </p>
+          </div>
+
+          <!-- Overall Score + Breakdown -->
+          <section class="card score-overview-card" aria-labelledby="overall-score-heading">
+            <div class="score-hero">
+              <div class="report-ring-wrap">
+                <svg class="report-ring" viewBox="0 0 120 120" width="120" height="120" aria-hidden="true">
+                  <circle class="report-ring-track" cx="60" cy="60" r="52" />
+                  <circle class="report-ring-fill" id="overall-ring-fill" cx="60" cy="60" r="52" />
+                </svg>
+                <div class="report-ring-value">
+                  <strong id="overall-score-value">0</strong>
+                  <span>/ 100</span>
+                </div>
+              </div>
+
+              <div class="score-overview-text">
+                <div class="report-badges">
+                  <span class="status-badge status-sample" id="report-filename-badge">resume.pdf</span>
+                  <span class="demo-badge" id="report-model-badge">AI Analysis</span>
+                </div>
+                <h2 id="overall-score-heading">Overall Resume Score</h2>
+                <p class="report-summary" id="report-summary"></p>
+                <p class="report-disclaimer" id="report-disclaimer"></p>
+              </div>
+            </div>
+
+            <div class="rubric-section">
+              <div class="rubric-header">
+                <h3>Score Breakdown &amp; Transparent Rubric</h3>
+                <span>Total = sum of all 6 categories (100 points max)</span>
+              </div>
+              <div class="breakdown-grid" id="score-breakdown-grid"></div>
+            </div>
+          </section>
+
+          <!-- Strengths & Weaknesses -->
+          <div class="two-col-grid">
+            <section class="card report-panel" aria-labelledby="strengths-heading">
+              <h2 class="panel-heading" id="strengths-heading">Resume Strengths</h2>
+              <div class="insight-list" id="strengths-list"></div>
+            </section>
+
+            <section class="card report-panel" aria-labelledby="weaknesses-heading">
+              <h2 class="panel-heading" id="weaknesses-heading">Resume Weaknesses</h2>
+              <div class="insight-list" id="weaknesses-list"></div>
+            </section>
+          </div>
+
+          <!-- Technical Skills & Soft Skills -->
+          <div class="two-col-grid">
+            <section class="card report-panel" aria-labelledby="tech-skills-heading">
+              <h2 class="panel-heading" id="tech-skills-heading">Technical Skills Found</h2>
+              <div class="skills-groups" id="technical-skills-list"></div>
+            </section>
+
+            <section class="card report-panel" aria-labelledby="soft-skills-heading">
+              <h2 class="panel-heading" id="soft-skills-heading">Evidence-Backed Soft Skills</h2>
+              <div class="insight-list" id="soft-skills-list"></div>
+            </section>
+          </div>
+
+          <!-- Education & Project Review -->
+          <div class="two-col-grid">
+            <section class="card report-panel" aria-labelledby="education-heading">
+              <h2 class="panel-heading" id="education-heading">Education Summary</h2>
+              <p class="panel-lead" id="education-summary"></p>
+              <ul class="bullet-list" id="education-details"></ul>
+              <p class="panel-note" id="education-notes"></p>
+            </section>
+
+            <section class="card report-panel" aria-labelledby="projects-heading">
+              <h2 class="panel-heading" id="projects-heading">Project Review</h2>
+              <p class="panel-lead" id="projects-summary"></p>
+              <div class="projects-list" id="projects-list"></div>
+            </section>
+          </div>
+
+          <!-- Missing Information -->
+          <section class="card report-panel" aria-labelledby="missing-heading">
+            <h2 class="panel-heading" id="missing-heading">Missing or Incomplete Information</h2>
+            <p class="panel-note">
+              Distinguishes sections that are genuinely absent from details that may simply not have been extracted from the PDF.
+            </p>
+            <div class="missing-list" id="missing-info-list"></div>
+          </section>
+
+          <!-- Prioritized Improvement Suggestions -->
+          <section class="card report-panel" aria-labelledby="suggestions-heading">
+            <h2 class="panel-heading" id="suggestions-heading">Prioritized Improvement Suggestions</h2>
+            <div class="suggestions-list" id="suggestions-list"></div>
+          </section>
+
+          <!-- Footer Actions -->
+          <div class="report-footer-actions">
+            <button type="button" class="btn btn-outline" id="retry-analysis-footer-btn">Retry Analysis</button>
+            <a href="preview.html" class="btn btn-outline">Back to Resume Preview</a>
+            <a href="analyze.html" class="btn btn-primary">Analyze Another Resume</a>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/report.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/platform.js"></script>
+</body>
+</html>

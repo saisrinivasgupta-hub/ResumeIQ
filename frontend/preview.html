@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Preview extracted text from your PDF resume in ResumeIQ.">
+  <title>Extracted Text Preview – ResumeIQ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/preview.css">
+  <link rel="stylesheet" href="css/theme.css">
+</head>
+<body class="dashboard-body">
+  <a class="skip-link" href="#preview-main">Skip to extracted text preview</a>
+
+  <div class="app-shell">
+    <!-- Mobile Sidebar Backdrop -->
+    <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="preview-sidebar" aria-label="Dashboard navigation">
+      <div class="sidebar-header">
+        <a href="index.html" class="brand" aria-label="ResumeIQ Landing Page">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="3" y="2.5" width="14" height="19" rx="2.5" stroke="currentColor" stroke-width="2"/>
+              <path d="M7 8H13M7 12H13M7 16H10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="17.5" cy="17.5" r="4" fill="#6D28D9" stroke="#FFFFFF" stroke-width="1.5"/>
+              <path d="M16 17.5L17 18.5L19.2 16.3" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="brand-name">Resume<span class="brand-accent">IQ</span></span>
+        </a>
+
+        <button
+          type="button"
+          class="sidebar-close"
+          id="sidebar-close"
+          aria-label="Close navigation sidebar"
+        >
+          &times;
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <p class="sidebar-label">Workspace</p>
+        <ul class="sidebar-menu">
+          <li>
+            <a href="dashboard.html" class="sidebar-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="9" rx="1"/>
+                <rect x="14" y="3" width="7" height="5" rx="1"/>
+                <rect x="14" y="12" width="7" height="9" rx="1"/>
+                <rect x="3" y="16" width="7" height="5" rx="1"/>
+              </svg>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li>
+            <a href="analyze.html" class="sidebar-link is-active">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="12" y1="18" x2="12" y2="12"/>
+                <line x1="9" y1="15" x2="15" y2="15"/>
+              </svg>
+              <span>Analyze Resume</span>
+            </a>
+          </li>
+          <li>
+            <a href="skills-gap.html" class="sidebar-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/>
+                <circle cx="12" cy="12" r="4"/>
+              </svg>
+              <span>Skills Gap Analysis</span>
+            </a>
+          </li>
+          <li>
+            <a href="job-match.html" class="sidebar-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="16" rx="2"/>
+                <path d="M7 9h10"/>
+                <path d="M7 13h6"/>
+              </svg>
+              <span>Job Description Match</span>
+            </a>
+          </li>
+          <li>
+            <a href="job-recommendations.html" class="sidebar-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="7" width="20" height="14" rx="2"/>
+                <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>
+              </svg>
+              <span>Job Recommendations</span>
+            </a>
+          </li>
+          <li>
+            <a href="resume-improvement.html" class="sidebar-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 20h9"/>
+                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+              </svg>
+              <span>Resume Improvement</span>
+            </a>
+          </li>
+          <li>
+            <a href="resume-builder.html" class="sidebar-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="16" y1="13" x2="8" y2="13"/>
+                <line x1="16" y1="17" x2="8" y2="17"/>
+                <polyline points="10 9 9 9 8 9"/>
+              </svg>
+              <span>Resume Builder</span>
+            </a>
+          </li>
+          <li>
+            <a href="resume-history.html" class="sidebar-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+              </svg>
+              <span>Resume History</span>
+            </a>
+          </li>
+        </ul>
+
+        <p class="sidebar-label">Account</p>
+        <ul class="sidebar-menu">
+          <li>
+            <a href="dashboard.html#profile" class="sidebar-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                <circle cx="12" cy="7" r="4"/>
+              </svg>
+              <span>Profile</span>
+            </a>
+          </li>
+          <li>
+            <a href="dashboard.html#settings" class="sidebar-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+              </svg>
+              <span>Settings</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="index.html" class="sidebar-home-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 18l-6-6 6-6"/>
+          </svg>
+          <span>Back to Landing Page</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Workspace Area -->
+    <div class="workspace">
+      <header class="dash-header">
+        <div class="dash-header-left">
+          <button
+            type="button"
+            class="sidebar-toggle"
+            id="sidebar-toggle"
+            aria-controls="preview-sidebar"
+            aria-expanded="false"
+            aria-label="Open navigation sidebar"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <line x1="3" y1="12" x2="21" y2="12"/>
+              <line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+          <div class="dash-welcome">
+            <h1 class="dash-title">Extracted Text Preview</h1>
+            <p class="dash-subtitle">Review the raw text extracted from your uploaded PDF resume.</p>
+          </div>
+        </div>
+
+        <div class="dash-header-right">
+          <a href="analyze.html" class="btn btn-outline">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="19" y1="12" x2="5" y2="12"/>
+              <polyline points="12 19 5 12 12 5"/>
+            </svg>
+            <span>Back to Upload</span>
+          </a>
+        </div>
+      </header>
+
+      <main class="dash-main" id="preview-main">
+        <!-- Empty / Missing State when opened without extraction data -->
+        <section class="card empty-state" id="preview-empty-state" hidden>
+          <h2 class="empty-title">No extracted resume text to preview</h2>
+          <p class="empty-text">
+            Please upload a valid PDF resume on the Upload page to extract and preview its text.
+          </p>
+          <div class="empty-actions">
+            <a href="analyze.html" class="btn btn-primary">Back to Upload</a>
+            <a href="dashboard.html" class="btn btn-outline">Back to Dashboard</a>
+          </div>
+        </section>
+
+        <!-- Populated Preview Content -->
+        <div class="preview-content" id="preview-content" hidden>
+          <!-- Warning Banner (for very little text) -->
+          <div class="alert-box alert-warning" id="preview-warning" role="status" hidden>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+              <line x1="12" y1="9" x2="12" y2="13"/>
+              <line x1="12" y1="17" x2="12.01" y2="17"/>
+            </svg>
+            <p id="preview-warning-text"></p>
+          </div>
+
+          <!-- Stats Row -->
+          <div class="stats-grid">
+            <article class="card stat-card">
+              <div class="stat-top">
+                <span class="stat-label">Page Count</span>
+                <span class="icon-box icon-sm icon-blue" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                  </svg>
+                </span>
+              </div>
+              <p class="stat-value" id="preview-page-count">0</p>
+              <p class="stat-note">Total pages processed</p>
+            </article>
+
+            <article class="card stat-card">
+              <div class="stat-top">
+                <span class="stat-label">Word Count</span>
+                <span class="icon-box icon-sm icon-violet" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 7V4h16v3"/>
+                    <path d="M9 20h6"/>
+                    <path d="M12 4v16"/>
+                  </svg>
+                </span>
+              </div>
+              <p class="stat-value" id="preview-word-count">0</p>
+              <p class="stat-note">Words extracted from PDF</p>
+            </article>
+
+            <article class="card stat-card">
+              <div class="stat-top">
+                <span class="stat-label">Character Count</span>
+                <span class="icon-box icon-sm icon-blue" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="4 7 4 4 20 4 20 7"/>
+                    <line x1="9" y1="20" x2="15" y2="20"/>
+                    <line x1="12" y1="4" x2="12" y2="20"/>
+                  </svg>
+                </span>
+              </div>
+              <p class="stat-value" id="preview-char-count">0</p>
+              <p class="stat-note">Total characters extracted</p>
+            </article>
+          </div>
+
+          <!-- Extracted Text Card -->
+          <section class="card extracted-card" aria-labelledby="extracted-text-heading">
+            <div class="extracted-header">
+              <div class="extracted-title-group">
+                <span class="status-badge status-sample">PDF Extracted</span>
+                <h2 id="extracted-text-heading">Extracted Resume Text</h2>
+                <p class="extracted-filename" id="preview-filename">resume.pdf</p>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" id="copy-text-btn">
+                Copy Text
+              </button>
+            </div>
+
+            <div class="extracted-text-box">
+              <pre class="extracted-pre" id="preview-extracted-text"></pre>
+            </div>
+
+            <div class="preview-actions">
+              <a href="analyze.html" class="btn btn-outline">
+                Back to Upload
+              </a>
+              <a href="report.html" class="btn btn-primary" id="continue-analysis-btn">
+                Continue to Resume Analysis
+              </a>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Next Phase Notice Modal (no fake AI analysis yet) -->
+  <div class="modal-backdrop" id="next-phase-modal" hidden aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="next-modal-title" aria-describedby="next-modal-desc">
+      <div class="modal-header">
+        <span class="section-eyebrow">Phase 5 · Upcoming</span>
+        <button type="button" class="modal-close" id="next-modal-close" aria-label="Close dialog">&times;</button>
+      </div>
+      <h2 class="modal-title" id="next-modal-title">AI Resume Analysis Coming Next</h2>
+      <p class="modal-text" id="next-modal-desc">
+        PDF text extraction is complete. AI-powered resume scoring, skill gap detection, and
+        personalized improvement suggestions will be implemented in the next phase.
+      </p>
+      <div class="modal-actions">
+        <a href="dashboard.html" class="btn btn-primary">Back to Dashboard</a>
+        <button type="button" class="btn btn-outline" id="next-modal-dismiss">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/preview.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/platform.js"></script>
+</body>
+</html>

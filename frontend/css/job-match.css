@@ -1,0 +1,42 @@
+/* ================================
+   ResumeIQ Job Description Match Styles
+   ================================ */
+
+.jd-textarea {
+  resize: vertical;
+  min-height: 150px;
+  line-height: 1.55;
+}
+
+.methodology-note {
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-muted);
+  border: 1px solid var(--border-color);
+  font-size: 0.83rem;
+  color: var(--text-muted);
+}
+
+.keywords-block {
+  display: grid;
+  gap: 8px;
+}
+
+.keyword-label {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.suggestions-bullets {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 10px;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Practice beginner-friendly HR, Technical, Behavioral, and General interview questions in ResumeIQ.">
+  <title>Interview Preparation – ResumeIQ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/career-tools.css">
+</head>
+<body class="dashboard-body">
+  <a class="skip-link" href="#ip-main">Skip to interview preparation</a>
+  <div class="app-shell">
+    <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+    <aside class="sidebar" id="ip-sidebar" aria-label="Dashboard navigation">
+      <div class="sidebar-header">
+        <a href="index.html" class="brand"><span class="brand-name">Resume<span class="brand-accent">IQ</span></span></a>
+        <button type="button" class="sidebar-close" id="sidebar-close" aria-label="Close navigation sidebar">&times;</button>
+      </div>
+      <nav class="sidebar-nav"></nav>
+      <div class="sidebar-footer">
+        <a href="index.html" class="sidebar-home-link"><span data-i18n="nav.backHome">Back to Landing Page</span></a>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header class="dash-header">
+        <div class="dash-header-left">
+          <button type="button" class="sidebar-toggle" id="sidebar-toggle" aria-controls="ip-sidebar" aria-expanded="false" aria-label="Open navigation sidebar">☰</button>
+          <div>
+            <h1 class="dash-header-title" data-i18n="nav.interviewPrep">Interview Preparation</h1>
+            <p class="dash-header-subtitle">Structured practice bank &amp; self-evaluation checklist (not a live AI interview)</p>
+          </div>
+        </div>
+      </header>
+
+      <main class="dash-main" id="ip-main">
+        <div class="ct-stack">
+          <div class="ct-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:12px;">
+              <div>
+                <h2 style="margin:0; font-size:1.05rem;">Practice Progress</h2>
+                <p style="margin:2px 0 0; font-size:0.84rem; color:var(--text-secondary);" id="ip-progress-text">0 of 0 questions completed</p>
+              </div>
+              <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <label for="ip-role" class="sr-only">Role</label>
+                <select id="ip-role" style="padding:8px 12px; border-radius:8px; border:1px solid var(--border-strong);">
+                  <option value="Python">Python</option>
+                  <option value="Java">Java</option>
+                  <option value="SQL">SQL</option>
+                  <option value="Web Development">Web Development</option>
+                  <option value="Data Analysis">Data Analysis</option>
+                  <option value="AI/ML">AI/ML</option>
+                  <option value="Software Engineering">Software Engineering</option>
+                </select>
+                <label for="ip-category" class="sr-only">Category</label>
+                <select id="ip-category" style="padding:8px 12px; border-radius:8px; border:1px solid var(--border-strong);">
+                  <option value="All">All Categories</option>
+                  <option value="Technical">Technical</option>
+                  <option value="HR">HR</option>
+                  <option value="Behavioral">Behavioral</option>
+                  <option value="General">General</option>
+                </select>
+                <button type="button" class="btn btn-outline btn-sm" id="ip-reset-btn">Reset Progress</button>
+              </div>
+            </div>
+            <div class="ct-progress-track"><div class="ct-progress-fill" id="ip-progress-fill"></div></div>
+          </div>
+
+          <div id="ip-questions-list" class="ct-stack"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/platform.js"></script>
+  <script src="js/interview-prep.js"></script>
+</body>
+</html>

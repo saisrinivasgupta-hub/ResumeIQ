@@ -1,0 +1,181 @@
+/* =============================================
+   ResumeIQ – Resume Builder Styles
+   Phase 8
+   ============================================= */
+
+/* ---- Layout ---- */
+.builder-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+/* ---- Form panel ---- */
+.builder-form-panel {
+  padding: 24px;
+}
+.builder-form-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 18px;
+}
+.builder-form {
+  display: grid;
+  gap: 18px;
+}
+.builder-field {
+  display: grid;
+  gap: 5px;
+}
+.builder-field label {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.builder-field input,
+.builder-field textarea {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 0.875rem;
+  color: var(--text-primary);
+  background: #fff;
+  outline: none;
+  transition: border-color 0.15s;
+}
+.builder-field input:focus,
+.builder-field textarea:focus {
+  border-color: var(--accent-blue);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-blue) 15%, transparent);
+}
+.builder-field textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+.builder-hint {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+.builder-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+
+/* ---- Preview panel ---- */
+.builder-preview-panel {
+  padding: 0;
+  overflow: hidden;
+}
+.builder-preview-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border-color);
+  background: var(--bg-muted);
+}
+.builder-preview-label {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+}
+.builder-preview-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* ---- Resume preview content ---- */
+.builder-preview {
+  padding: 32px 28px;
+  min-height: 500px;
+  background: #fff;
+}
+
+/* Resume styles inside preview */
+.resume-name {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #1E293B;
+  margin: 0 0 4px;
+  text-align: center;
+}
+.resume-contact {
+  text-align: center;
+  font-size: 0.8rem;
+  color: #475569;
+  margin: 0 0 18px;
+  line-height: 1.6;
+}
+.resume-section {
+  margin-bottom: 16px;
+}
+.resume-section-title {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #1E293B;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-bottom: 2px solid #1E293B;
+  padding-bottom: 3px;
+  margin: 0 0 8px;
+}
+.resume-section-body {
+  font-size: 0.82rem;
+  color: #334155;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.resume-empty-hint {
+  font-size: 0.8rem;
+  color: #94A3B8;
+  font-style: italic;
+}
+
+/* ---- Disclaimer bar ---- */
+.builder-disclaimer {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 16px;
+  background: #EEF2FF;
+  border: 1px solid #C7D2FE;
+  border-radius: var(--radius-sm);
+  color: #3730A3;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  margin-bottom: 24px;
+}
+.builder-disclaimer svg { flex-shrink: 0; margin-top: 1px; }
+
+/* ---- Print styles ---- */
+@media print {
+  body * { visibility: hidden; }
+  .builder-preview, .builder-preview * { visibility: visible; }
+  .builder-preview {
+    position: absolute;
+    left: 0; top: 0;
+    width: 100%;
+    padding: 20px 24px;
+    background: #fff;
+  }
+  .resume-section-title { border-bottom-color: #000; }
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 900px) {
+  .builder-layout {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 480px) {
+  .builder-preview { padding: 20px 16px; }
+  .resume-name { font-size: 1.2rem; }
+}

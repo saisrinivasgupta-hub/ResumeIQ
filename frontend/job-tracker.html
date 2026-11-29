@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Track job applications locally in SQLite with Kanban and table views in ResumeIQ.">
+  <title>Job Application Tracker – ResumeIQ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/career-tools.css">
+</head>
+<body class="dashboard-body">
+  <a class="skip-link" href="#tracker-main">Skip to job tracker</a>
+  <div class="app-shell">
+    <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+    <aside class="sidebar" id="tracker-sidebar" aria-label="Dashboard navigation">
+      <div class="sidebar-header">
+        <a href="index.html" class="brand"><span class="brand-name">Resume<span class="brand-accent">IQ</span></span></a>
+        <button type="button" class="sidebar-close" id="sidebar-close" aria-label="Close navigation sidebar">&times;</button>
+      </div>
+      <nav class="sidebar-nav"></nav>
+      <div class="sidebar-footer">
+        <a href="index.html" class="sidebar-home-link"><span data-i18n="nav.backHome">Back to Landing Page</span></a>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header class="dash-header">
+        <div class="dash-header-left">
+          <button type="button" class="sidebar-toggle" id="sidebar-toggle" aria-controls="tracker-sidebar" aria-expanded="false" aria-label="Open navigation sidebar">☰</button>
+          <div>
+            <h1 class="dash-header-title" data-i18n="nav.jobTracker">Job Application Tracker</h1>
+            <p class="dash-header-subtitle">Organize saved &amp; applied jobs locally in SQLite</p>
+          </div>
+        </div>
+        <div class="dash-header-right">
+          <button type="button" class="btn btn-primary btn-sm" id="jt-new-btn">+ Add Application</button>
+        </div>
+      </header>
+
+      <main class="dash-main" id="tracker-main">
+        <div class="ct-stack">
+          <!-- Summary Stats -->
+          <div class="stats-grid" id="jt-stats-grid">
+            <div class="stat-card"><p class="stat-label">Total Applications</p><p class="stat-value" id="jt-stat-total">0</p></div>
+            <div class="stat-card"><p class="stat-label">Applied / Active</p><p class="stat-value" id="jt-stat-active">0</p></div>
+            <div class="stat-card"><p class="stat-label">Interviews</p><p class="stat-value" id="jt-stat-interview">0</p></div>
+            <div class="stat-card"><p class="stat-label">Offers</p><p class="stat-value" id="jt-stat-offer">0</p></div>
+          </div>
+
+          <!-- Add / Edit Form Card -->
+          <section class="ct-card" id="jt-form-card" hidden>
+            <h2 style="margin:0 0 14px; font-size:1.05rem;" id="jt-form-title">Add Job Application</h2>
+            <form id="jt-form" class="ct-form-grid">
+              <input type="hidden" id="jt-id">
+              <div class="ct-field"><label for="jt-company">Company Name *</label><input type="text" id="jt-company" required placeholder="e.g., Acme Tech"></div>
+              <div class="ct-field"><label for="jt-role">Job Role *</label><input type="text" id="jt-role" required placeholder="e.g., Python Developer Intern"></div>
+              <div class="ct-field"><label for="jt-location">Location</label><input type="text" id="jt-location" placeholder="e.g., Hyderabad / Remote"></div>
+              <div class="ct-field"><label for="jt-link">Job Link</label><input type="url" id="jt-link" placeholder="https://..."></div>
+              <div class="ct-field">
+                <label for="jt-status">Status</label>
+                <select id="jt-status">
+                  <option value="Saved">Saved</option>
+                  <option value="Applied">Applied</option>
+                  <option value="Assessment">Assessment</option>
+                  <option value="Interview">Interview</option>
+                  <option value="Offer">Offer</option>
+                  <option value="Rejected">Rejected</option>
+                </select>
+              </div>
+              <div class="ct-field"><label for="jt-date-saved">Date Saved</label><input type="date" id="jt-date-saved"></div>
+              <div class="ct-field"><label for="jt-date-applied">Date Applied</label><input type="date" id="jt-date-applied"></div>
+              <div class="ct-field"><label for="jt-follow-up">Follow-up Date</label><input type="date" id="jt-follow-up"></div>
+              <div class="ct-field ct-field-full"><label for="jt-notes">Notes</label><textarea id="jt-notes" placeholder="Interview prep notes, referral name, key requirements..."></textarea></div>
+              <div class="ct-field ct-field-full" style="display:flex; gap:10px; justify-content:flex-end;">
+                <button type="button" class="btn btn-outline btn-sm" id="jt-cancel-btn">Cancel</button>
+                <button type="submit" class="btn btn-primary btn-sm">Save Application</button>
+              </div>
+            </form>
+          </section>
+
+          <!-- Toolbar -->
+          <div class="ct-card ct-toolbar">
+            <div style="display:flex; gap:10px; flex-wrap:wrap; flex:1;">
+              <label for="jt-search" class="sr-only">Search applications</label>
+              <input type="search" id="jt-search" placeholder="Search company, role, location…" style="min-width:220px; padding:8px 12px; border-radius:8px; border:1px solid var(--border-strong);">
+              <label for="jt-filter-status" class="sr-only">Filter by status</label>
+              <select id="jt-filter-status" style="padding:8px 12px; border-radius:8px; border:1px solid var(--border-strong);">
+                <option value="">All Statuses</option>
+                <option value="Saved">Saved</option>
+                <option value="Applied">Applied</option>
+                <option value="Assessment">Assessment</option>
+                <option value="Interview">Interview</option>
+                <option value="Offer">Offer</option>
+                <option value="Rejected">Rejected</option>
+              </select>
+              <label for="jt-sort" class="sr-only">Sort applications</label>
+              <select id="jt-sort" style="padding:8px 12px; border-radius:8px; border:1px solid var(--border-strong);">
+                <option value="newest">Newest First</option>
+                <option value="oldest">Oldest First</option>
+              </select>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button type="button" class="btn btn-primary btn-sm" id="jt-view-table-btn">Table View</button>
+              <button type="button" class="btn btn-outline btn-sm" id="jt-view-kanban-btn">Kanban View</button>
+            </div>
+          </div>
+
+          <!-- Empty state -->
+          <div class="empty-state" id="jt-empty" hidden>
+            <h2 class="empty-title">No Job Applications Yet</h2>
+            <p class="empty-text">Click "+ Add Application" to track jobs you have saved or applied to.</p>
+          </div>
+
+          <!-- Table View -->
+          <div class="ct-card" id="jt-table-card" style="padding:0; overflow:hidden;" hidden>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Company &amp; Role</th>
+                    <th>Status</th>
+                    <th>Dates</th>
+                    <th>Follow-Up</th>
+                    <th class="col-action">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="jt-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Kanban View -->
+          <div class="ct-kanban" id="jt-kanban" hidden></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/platform.js"></script>
+  <script src="js/job-tracker.js"></script>
+</body>
+</html>

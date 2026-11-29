@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Build, edit, preview, and print/export a clean resume in ResumeIQ.">
+  <title>Resume Builder – ResumeIQ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/resume-builder.css">
+  <link rel="stylesheet" href="css/theme.css">
+</head>
+<body class="dashboard-body">
+  <a class="skip-link" href="#builder-main">Skip to resume builder</a>
+
+  <div class="app-shell">
+    <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="builder-sidebar" aria-label="Dashboard navigation">
+      <div class="sidebar-header">
+        <a href="index.html" class="brand" aria-label="ResumeIQ Landing Page">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="3" y="2.5" width="14" height="19" rx="2.5" stroke="currentColor" stroke-width="2"/>
+              <path d="M7 8H13M7 12H13M7 16H10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="17.5" cy="17.5" r="4" fill="#6D28D9" stroke="#FFFFFF" stroke-width="1.5"/>
+              <path d="M16 17.5L17 18.5L19.2 16.3" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="brand-name">Resume<span class="brand-accent">IQ</span></span>
+        </a>
+        <button type="button" class="sidebar-close" id="sidebar-close" aria-label="Close navigation sidebar">&times;</button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <p class="sidebar-label">Workspace</p>
+        <ul class="sidebar-menu">
+          <li>
+            <a href="dashboard.html" class="sidebar-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="9" rx="1"/>
+                <rect x="14" y="3" width="7" height="5" rx="1"/>
+                <rect x="14" y="12" width="7" height="9" rx="1"/>
+                <rect x="3" y="16" width="7" height="5" rx="1"/>
+              </svg>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li>
+            <a href="analyze.html" class="sidebar-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="12" y1="18" x2="12" y2="12"/>
+                <line x1="9" y1="15" x2="15" y2="15"/>
+              </svg>
+              <span>Analyze Resume</span>
+            </a>
+          </li>
+          <li>
+            <a href="skills-gap.html" class="sidebar-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/>
+                <circle cx="12" cy="12" r="4"/>
+              </svg>
+              <span>Skills Gap Analysis</span>
+            </a>
+          </li>
+          <li>
+            <a href="job-match.html" class="sidebar-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="16" rx="2"/>
+                <path d="M7 9h10"/>
+                <path d="M7 13h6"/>
+              </svg>
+              <span>Job Description Match</span>
+            </a>
+          </li>
+          <li>
+            <a href="job-recommendations.html" class="sidebar-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="7" width="20" height="14" rx="2"/>
+                <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>
+              </svg>
+              <span>Job Recommendations</span>
+            </a>
+          </li>
+          <li>
+            <a href="resume-improvement.html" class="sidebar-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 20h9"/>
+                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+              </svg>
+              <span>Resume Improvement</span>
+            </a>
+          </li>
+          <li>
+            <a href="resume-builder.html" class="sidebar-link is-active" aria-current="page">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="16" y1="13" x2="8" y2="13"/>
+                <line x1="16" y1="17" x2="8" y2="17"/>
+                <polyline points="10 9 9 9 8 9"/>
+              </svg>
+              <span>Resume Builder</span>
+            </a>
+          </li>
+          <li>
+            <a href="resume-history.html" class="sidebar-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+              </svg>
+              <span>Resume History</span>
+            </a>
+          </li>
+        </ul>
+
+        <p class="sidebar-label">Account</p>
+        <ul class="sidebar-menu">
+          <li>
+            <a href="dashboard.html#profile" class="sidebar-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                <circle cx="12" cy="7" r="4"/>
+              </svg>
+              <span>Profile</span>
+            </a>
+          </li>
+          <li>
+            <a href="dashboard.html#settings" class="sidebar-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+              </svg>
+              <span>Settings</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="index.html" class="sidebar-home-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 18l-6-6 6-6"/>
+          </svg>
+          <span>Back to Landing Page</span>
+        </a>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header class="dash-header">
+        <div class="dash-header-left">
+          <button type="button" class="sidebar-toggle" id="sidebar-toggle" aria-controls="builder-sidebar" aria-expanded="false" aria-label="Open navigation sidebar">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <line x1="3" y1="12" x2="21" y2="12"/>
+              <line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+          <div>
+            <h1 class="dash-header-title">Resume Builder</h1>
+            <p class="dash-header-subtitle">Edit your resume fields with live preview &amp; PDF print export</p>
+          </div>
+        </div>
+        <div class="dash-header-right">
+          <button type="button" class="btn btn-outline btn-sm" id="builder-prefill-btn">Pre-fill from Uploaded Resume</button>
+          <button type="button" class="btn btn-primary btn-sm" id="builder-print-btn">Print / Save as PDF</button>
+        </div>
+      </header>
+
+      <main class="dash-content" id="builder-main">
+        <div class="builder-disclaimer" role="note">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="12" y1="8" x2="12" y2="12"/>
+            <line x1="12" y1="16" x2="12.01" y2="16"/>
+          </svg>
+          <span>Edit any field below to update the live resume preview. If you previously uploaded a PDF resume, click <strong>Pre-fill from Uploaded Resume</strong> to import detected text and skills. Your edits stay in your browser.</span>
+        </div>
+
+        <div class="card" id="builder-status-msg" hidden role="status" style="padding:12px 16px; margin-bottom:18px; background:#EEF2FF; border-color:#C7D2FE; color:#3730A3; font-size:0.84rem;"></div>
+
+        <!-- Resume Versions & Template Controls -->
+        <section class="card" style="padding:18px 22px; margin-bottom:20px;" aria-label="Resume versions and template settings">
+          <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:flex-end; justify-content:space-between; margin-bottom:14px;">
+            <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:flex-end;">
+              <div class="builder-field" style="min-width:170px;">
+                <label for="v-name">Version Name</label>
+                <input type="text" id="v-name" placeholder="e.g., Python Intern v1">
+              </div>
+              <div class="builder-field" style="min-width:160px;">
+                <label for="v-role">Target Role</label>
+                <input type="text" id="v-role" placeholder="e.g., Python Developer">
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" id="v-save-btn">Save Version</button>
+              <button type="button" class="btn btn-outline btn-sm" id="v-dup-btn">Duplicate</button>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:flex-end;">
+              <div class="builder-field" style="min-width:180px;">
+                <label for="v-select">Saved Versions (SQLite)</label>
+                <select id="v-select" style="padding:8px 10px; border-radius:6px; border:1px solid var(--border-color);"></select>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" id="v-load-btn">Load</button>
+              <button type="button" class="btn btn-outline btn-sm" id="v-compare-btn">Compare 2 Versions</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="v-del-btn">Delete</button>
+            </div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:14px; align-items:center; padding-top:12px; border-top:1px solid var(--border-color);">
+            <label style="font-size:0.82rem; font-weight:600;">Template:
+              <select id="b-template" style="margin-left:4px; padding:5px 8px; border-radius:6px; border:1px solid var(--border-color);">
+                <option value="ats">ATS Clean</option>
+                <option value="modern">Modern Accent</option>
+                <option value="creative">Creative Header</option>
+              </select>
+            </label>
+            <label style="font-size:0.82rem; font-weight:600;">Font:
+              <select id="b-font" style="margin-left:4px; padding:5px 8px; border-radius:6px; border:1px solid var(--border-color);">
+                <option value="Inter, sans-serif">Inter (Sans)</option>
+                <option value="Georgia, serif">Georgia (Serif)</option>
+                <option value="'Segoe UI', system-ui, sans-serif">System Clean</option>
+              </select>
+            </label>
+            <label style="font-size:0.82rem; font-weight:600;">Accent:
+              <input type="color" id="b-accent" value="#1e293b" style="vertical-align:middle; margin-left:4px;">
+            </label>
+            <span style="font-size:0.8rem; color:var(--text-muted);">Show sections:</span>
+            <label style="font-size:0.8rem;"><input type="checkbox" class="b-sec-toggle" value="sec-objective" checked> Objective</label>
+            <label style="font-size:0.8rem;"><input type="checkbox" class="b-sec-toggle" value="sec-education" checked> Education</label>
+            <label style="font-size:0.8rem;"><input type="checkbox" class="b-sec-toggle" value="sec-skills" checked> Skills</label>
+            <label style="font-size:0.8rem;"><input type="checkbox" class="b-sec-toggle" value="sec-projects" checked> Projects</label>
+            <label style="font-size:0.8rem;"><input type="checkbox" class="b-sec-toggle" value="sec-certifications" checked> Certifications</label>
+          </div>
+          <div id="v-compare-box" hidden style="margin-top:14px; padding:14px; border-radius:8px; background:var(--bg-muted); border:1px solid var(--border-color);"></div>
+        </section>
+
+        <div class="builder-layout">
+          <!-- Form Panel -->
+          <section class="card builder-form-panel" aria-labelledby="builder-form-heading">
+            <h2 class="builder-form-title" id="builder-form-heading">Resume Details</h2>
+            <form class="builder-form" id="builder-form">
+              <div class="builder-field">
+                <label for="f-name">Full Name</label>
+                <input type="text" id="f-name" placeholder="e.g., Aarav Sharma" autocomplete="name">
+              </div>
+
+              <div class="builder-field">
+                <label for="f-contact">Contact Information</label>
+                <input type="text" id="f-contact" placeholder="e.g., aarav@email.com | +91-9876543210 | linkedin.com/in/aarav | github.com/aarav">
+                <span class="builder-hint">Separate email, phone, and profile links with "|"</span>
+              </div>
+
+              <div class="builder-field">
+                <label for="f-objective">Career Objective</label>
+                <textarea id="f-objective" placeholder="2-3 concise sentences about your background, skills, and target role..."></textarea>
+              </div>
+
+              <div class="builder-field">
+                <label for="f-education">Education</label>
+                <textarea id="f-education" placeholder="e.g., B.Tech in Computer Science — XYZ University (2021–2025) | CGPA: 8.6/10"></textarea>
+              </div>
+
+              <div class="builder-field">
+                <label for="f-skills">Skills</label>
+                <textarea id="f-skills" placeholder="e.g., Programming: Python, Java, SQL&#10;Web: HTML, CSS, JavaScript, Flask&#10;Tools: Git, GitHub"></textarea>
+              </div>
+
+              <div class="builder-field">
+                <label for="f-projects">Projects</label>
+                <textarea id="f-projects" style="min-height:110px;" placeholder="Project Title (Tech Stack)&#10;• Developed ...&#10;• Implemented ..."></textarea>
+              </div>
+
+              <div class="builder-field">
+                <label for="f-certifications">Certifications</label>
+                <textarea id="f-certifications" placeholder="e.g., Python for Data Science — Coursera (2024)"></textarea>
+              </div>
+
+              <div class="builder-actions">
+                <button type="button" class="btn btn-outline btn-sm" id="builder-clear-btn">Clear All Fields</button>
+                <button type="button" class="btn btn-primary btn-sm" id="builder-print-btn-2">Print / Save as PDF</button>
+              </div>
+            </form>
+          </section>
+
+          <!-- Live Preview Panel -->
+          <section class="card builder-preview-panel" aria-labelledby="builder-preview-heading">
+            <div class="builder-preview-header">
+              <h2 class="builder-preview-label" id="builder-preview-heading">Live Resume Preview</h2>
+              <div class="builder-preview-actions">
+                <button type="button" class="btn btn-outline btn-sm" id="builder-copy-text-btn">Copy Plain Text</button>
+              </div>
+            </div>
+
+            <div class="builder-preview" id="builder-preview">
+              <h2 class="resume-name" id="p-name">Your Full Name</h2>
+              <p class="resume-contact" id="p-contact">email@example.com | +91-0000000000 | linkedin.com/in/yourprofile</p>
+
+              <div class="resume-section" id="sec-objective">
+                <h3 class="resume-section-title">Career Objective</h3>
+                <div class="resume-section-body" id="p-objective"><span class="resume-empty-hint">Enter your career objective on the left…</span></div>
+              </div>
+
+              <div class="resume-section" id="sec-education">
+                <h3 class="resume-section-title">Education</h3>
+                <div class="resume-section-body" id="p-education"><span class="resume-empty-hint">Enter your education details…</span></div>
+              </div>
+
+              <div class="resume-section" id="sec-skills">
+                <h3 class="resume-section-title">Skills</h3>
+                <div class="resume-section-body" id="p-skills"><span class="resume-empty-hint">Enter your technical and relevant skills…</span></div>
+              </div>
+
+              <div class="resume-section" id="sec-projects">
+                <h3 class="resume-section-title">Projects</h3>
+                <div class="resume-section-body" id="p-projects"><span class="resume-empty-hint">Enter your academic or personal projects…</span></div>
+              </div>
+
+              <div class="resume-section" id="sec-certifications">
+                <h3 class="resume-section-title">Certifications</h3>
+                <div class="resume-section-body" id="p-certifications"><span class="resume-empty-hint">Enter any certifications or courses…</span></div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/resume-builder.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/platform.js"></script>
+</body>
+</html>

@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ResumeIQ – Build a resume that opens doors. Analyze your resume, discover skill gaps, match job descriptions, and organize your job search locally.">
+  <title>ResumeIQ – Build a Resume That Opens Doors</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/landing.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Navbar -->
+  <header class="site-header" id="site-header">
+    <div class="container navbar">
+      <a href="#home" class="brand" aria-label="ResumeIQ Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="2.5" width="14" height="19" rx="2.5" stroke="currentColor" stroke-width="2"/>
+            <path d="M7 8H13M7 12H13M7 16H10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="17.5" cy="17.5" r="4" fill="#167C72" stroke="#FFFFFF" stroke-width="1.5"/>
+            <path d="M16 17.5L17 18.5L19.2 16.3" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-name">Resume<span class="brand-accent">IQ</span></span>
+      </a>
+
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-controls="primary-nav" aria-expanded="false" aria-label="Toggle navigation menu">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="#features" class="nav-link"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span data-i18n="nav.features">Features</span></a></li>
+          <li><a href="#resume-tools" class="nav-link"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><span data-i18n="nav.resumeTools">Resume Tools</span></a></li>
+          <li><a href="#templates" class="nav-link"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg><span data-i18n="nav.templates">Templates</span></a></li>
+          <li><a href="#career-tools" class="nav-link"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg><span data-i18n="nav.tools">Career Tools</span></a></li>
+          <li><a href="dashboard.html" class="nav-link"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg><span data-i18n="nav.dashboard">Dashboard</span></a></li>
+        </ul>
+        <div class="nav-actions">
+          <a href="analyze.html" class="btn btn-primary btn-sm" data-i18n="action.analyzeResume">Analyze Resume</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- 1. Hero -->
+    <section class="lp-hero" id="home">
+      <div class="container lp-hero-grid">
+        <div>
+          <span class="lp-kicker"><span class="lp-kicker-dot" aria-hidden="true"></span> Local-First Career Workspace</span>
+          <h1 class="lp-hero-title" data-i18n="hero.headline">Build a Resume That Opens Doors.</h1>
+          <p class="lp-hero-sub" data-i18n="hero.sub">
+            Analyze your resume, discover your skill gaps, match your career goals and prepare for your next opportunity—all in one workspace.
+          </p>
+          <div class="lp-hero-cta">
+            <a href="analyze.html" class="btn btn-primary btn-lg" data-i18n="action.analyzeResume">Analyze My Resume</a>
+            <a href="#templates" class="btn btn-outline btn-lg" data-i18n="action.exploreTemplates">Explore Templates</a>
+          </div>
+          <ul class="lp-trust-list">
+            <li>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Private local SQLite storage</span>
+            </li>
+            <li>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>No paid APIs or keys required</span>
+            </li>
+            <li>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>English + 22 Indian languages</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Realistic Split Resume + Analysis Workspace Mockup -->
+        <aside class="lp-workspace-frame" aria-label="ResumeIQ analysis workspace preview">
+          <div class="lp-frame-bar">
+            <span>Sample_Resume_Preview.pdf</span>
+            <span>ResumeIQ Sample Preview</span>
+          </div>
+          <div class="lp-frame-body">
+            <div class="lp-paper-sheet">
+              <p class="lp-paper-name">Aarav Sharma</p>
+              <p class="lp-paper-meta">Hyderabad · aarav@email.com · github.com/aarav</p>
+              <div class="lp-paper-sec">
+                <p class="lp-paper-sec-title">Summary</p>
+                <p class="lp-paper-line">Computer Science undergraduate building Python &amp; Flask web applications with clean SQL schemas.</p>
+              </div>
+              <div class="lp-paper-sec">
+                <p class="lp-paper-sec-title">Projects</p>
+                <p class="lp-paper-line"><strong>TaskFlow API</strong> — Built REST endpoints in Flask with SQLite persistence and pytest coverage.</p>
+              </div>
+              <div class="lp-paper-sec" style="margin-bottom:0;">
+                <p class="lp-paper-sec-title">Skills</p>
+                <p class="lp-paper-line">Python, SQL, Flask, HTML, CSS, Git, GitHub</p>
+              </div>
+            </div>
+
+            <div class="lp-analysis-drawer">
+              <div class="lp-score-box">
+                <div class="lp-score-num">84</div>
+                <div class="lp-score-meta">
+                  <strong>ATS Structure Score</strong>
+                  <span>Rule-based estimate</span>
+                </div>
+              </div>
+              <div class="lp-bar-row">
+                <div class="lp-bar-top"><span>Section Completeness</span><span>86%</span></div>
+                <div class="lp-bar-track"><div class="lp-bar-fill" data-width="86%"></div></div>
+              </div>
+              <div class="lp-bar-row">
+                <div class="lp-bar-top"><span>Python Developer Match</span><span>78%</span></div>
+                <div class="lp-bar-track"><div class="lp-bar-fill" data-width="78%"></div></div>
+              </div>
+              <div>
+                <p style="font-size:0.72rem; font-weight:700; margin:0 0 6px; color:var(--text-secondary);">Detected &amp; Missing Skills</p>
+                <div class="lp-chip-group">
+                  <span class="lp-chip">Python</span>
+                  <span class="lp-chip">Flask</span>
+                  <span class="lp-chip">SQL</span>
+                  <span class="lp-chip lp-chip-miss">+ Docker</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 2. Resume Analysis Preview (Split Layout) -->
+    <section class="lp-band lp-band-white rq-reveal" id="features">
+      <div class="container lp-split">
+        <div class="lp-panel">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+            <strong style="font-size:0.95rem;">ATS &amp; Quality Checklist</strong>
+            <span class="lp-chip">Local Rule-Based</span>
+          </div>
+          <ul class="lp-check-rows" style="margin-bottom:0;">
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>Contact email and phone number verified</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>Standard Education, Skills &amp; Projects headings present</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>Action-oriented bullet points &amp; weak-phrase check</span></li>
+          </ul>
+        </div>
+        <div>
+          <span class="lp-eyebrow">Resume Analysis &amp; Improvement</span>
+          <h2 class="lp-h2">Honest feedback without invented achievements</h2>
+          <p class="lp-lead">Upload any PDF resume up to 5 MB. ResumeIQ extracts text temporarily, evaluates section completeness, flags generic wording like "worked on", and suggests stronger action verbs.</p>
+          <a href="resume-improvement.html" class="lp-text-link">Open Resume Improvement Assistant &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. How ResumeIQ Works (Horizontal Timeline) -->
+    <section class="lp-band rq-reveal" id="how-it-works">
+      <div class="container">
+        <span class="lp-eyebrow">Workflow</span>
+        <h2 class="lp-h2">Four clear steps from draft to application</h2>
+        <div class="lp-timeline">
+          <div class="lp-tl-item">
+            <div class="lp-tl-num">01 / UPLOAD</div>
+            <h3>Extract PDF Text</h3>
+            <p>Upload your PDF resume. PyMuPDF extracts clean text and deletes temporary files immediately.</p>
+          </div>
+          <div class="lp-tl-item">
+            <div class="lp-tl-num">02 / INSPECT</div>
+            <h3>Check ATS &amp; Gaps</h3>
+            <p>Review section completeness, weak phrases, and missing skills against target developer roles.</p>
+          </div>
+          <div class="lp-tl-item">
+            <div class="lp-tl-num">03 / TAILOR</div>
+            <h3>Build &amp; Version</h3>
+            <p>Create tailored resume versions and cover letters, then export cleanly via Print / Save as PDF.</p>
+          </div>
+          <div class="lp-tl-item">
+            <div class="lp-tl-num">04 / ORGANIZE</div>
+            <h3>Track &amp; Prepare</h3>
+            <p>Manage applications in Kanban or table view and practice role-specific interview questions.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ATS & Job Matching (Split Layout) -->
+    <section class="lp-band lp-band-white rq-reveal" id="resume-tools">
+      <div class="container lp-split">
+        <div>
+          <span class="lp-eyebrow">Job Description Match</span>
+          <h2 class="lp-h2">See exactly how your resume aligns with a posting</h2>
+          <p class="lp-lead">Paste any job description to see matched keywords, missing skills, and a transparent rule-based percentage formula — never a black-box guess.</p>
+          <ul class="lp-check-rows">
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>Formula shown openly: Matched Skills ÷ Required Skills × 100</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>Beginner-friendly recommendations across 11 entry-level roles</span></li>
+          </ul>
+          <a href="job-match.html" class="btn btn-outline btn-sm">Try Job Description Match</a>
+        </div>
+        <div class="lp-panel">
+          <p style="font-size:0.78rem; font-weight:700; text-transform:uppercase; color:var(--text-secondary); margin:0 0 12px;">Sample Match Breakdown</p>
+          <div class="lp-bar-row" style="margin-bottom:14px;">
+            <div class="lp-bar-top"><span>Backend Intern Posting</span><span>4 / 5 skills (80%)</span></div>
+            <div class="lp-bar-track"><div class="lp-bar-fill" data-width="80%"></div></div>
+          </div>
+          <div class="lp-chip-group">
+            <span class="lp-chip">Matched: Python</span>
+            <span class="lp-chip">Matched: Flask</span>
+            <span class="lp-chip">Matched: SQL</span>
+            <span class="lp-chip">Matched: Git</span>
+            <span class="lp-chip lp-chip-miss">Missing: Unit Testing</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Skills Gap Analysis (Deep Navy Contrast Band) -->
+    <section class="lp-band lp-band-navy rq-reveal">
+      <div class="container lp-split">
+        <div>
+          <span class="lp-eyebrow">Skills Gap &amp; Career Roadmap</span>
+          <h2 class="lp-h2">Know what to learn next, step by step</h2>
+          <p class="lp-lead">Compare your resume against roles like Python Developer, Java Developer, Web Developer, Data Analyst, or AI/ML Intern and save your learning progress locally.</p>
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <a href="skills-gap.html" class="btn btn-primary btn-sm">Run Skills Gap Analysis</a>
+            <a href="career-roadmap.html" class="btn btn-outline btn-sm" style="color:#ffffff; border-color:rgba(255,255,255,0.3);">Open Career Roadmap</a>
+          </div>
+        </div>
+        <div style="background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.14); border-radius:10px; padding:22px;">
+          <p style="margin:0 0 12px; font-size:0.84rem; font-weight:700; color:#5eead4;">Sample Python Developer Sequence</p>
+          <p style="margin:0 0 8px; font-size:0.88rem;">1. Python Fundamentals &amp; OOP — <strong style="color:#4ade80;">Detected</strong></p>
+          <p style="margin:0 0 8px; font-size:0.88rem;">2. SQL &amp; Relational Databases — <strong style="color:#4ade80;">Detected</strong></p>
+          <p style="margin:0 0 8px; font-size:0.88rem;">3. Git &amp; GitHub Workflow — <strong style="color:#4ade80;">Detected</strong></p>
+          <p style="margin:0; font-size:0.88rem;">4. Flask REST APIs &amp; Unit Testing — <strong style="color:#fbbf24;">Suggested Next</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Resume Templates & Builder Preview -->
+    <section class="lp-band rq-reveal" id="templates">
+      <div class="container">
+        <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:14px;">
+          <div>
+            <span class="lp-eyebrow">Resume Builder &amp; Examples</span>
+            <h2 class="lp-h2" style="margin-bottom:0;">Clean templates designed for readability</h2>
+          </div>
+          <a href="resume-builder.html" class="btn btn-outline btn-sm">Open Resume Builder</a>
+        </div>
+        <div class="lp-templates-grid">
+          <a href="resume-builder.html" class="lp-tpl-card">
+            <div class="lp-tpl-preview">
+              <p style="margin:0 0 4px; font-weight:800; font-size:0.9rem;">ATS Clean</p>
+              <p style="margin:0 0 10px; font-size:0.7rem; color:#687480;">Single-column · Classic hierarchy</p>
+              <div style="height:6px; width:75%; background:#17212b; margin-bottom:8px;"></div>
+              <div style="height:4px; width:100%; background:#e5e7eb; margin-bottom:5px;"></div>
+              <div style="height:4px; width:90%; background:#e5e7eb; margin-bottom:10px;"></div>
+              <div style="height:5px; width:45%; background:#167c72; margin-bottom:6px;"></div>
+              <div style="height:4px; width:95%; background:#e5e7eb;"></div>
+            </div>
+            <div class="lp-tpl-meta">
+              <div><strong>ATS Clean</strong><span>Single-column standard</span></div>
+              <span class="lp-text-link">Use &rarr;</span>
+            </div>
+          </a>
+          <a href="resume-builder.html" class="lp-tpl-card">
+            <div class="lp-tpl-preview">
+              <p style="margin:0 0 4px; font-weight:800; font-size:0.9rem; color:#167c72;">Modern Accent</p>
+              <p style="margin:0 0 10px; font-size:0.7rem; color:#687480;">Left-aligned · Custom accent &amp; font</p>
+              <div style="height:8px; width:60%; background:#167c72; margin-bottom:8px;"></div>
+              <div style="height:4px; width:95%; background:#e5e7eb; margin-bottom:5px;"></div>
+              <div style="height:4px; width:82%; background:#e5e7eb; margin-bottom:10px;"></div>
+              <div style="height:5px; width:40%; background:#172b3a; margin-bottom:6px;"></div>
+              <div style="height:4px; width:90%; background:#e5e7eb;"></div>
+            </div>
+            <div class="lp-tpl-meta">
+              <div><strong>Modern Accent</strong><span>Tailored tech roles</span></div>
+              <span class="lp-text-link">Use &rarr;</span>
+            </div>
+          </a>
+          <a href="resume-examples.html" class="lp-tpl-card">
+            <div class="lp-tpl-preview">
+              <p style="margin:0 0 4px; font-weight:800; font-size:0.9rem; color:#172b3a;">9 Role Examples</p>
+              <p style="margin:0 0 10px; font-size:0.7rem; color:#687480;">CS Student · AI/ML · Python · Java · Data</p>
+              <div style="height:6px; width:68%; background:#172b3a; margin-bottom:8px;"></div>
+              <div style="height:4px; width:100%; background:#e5e7eb; margin-bottom:5px;"></div>
+              <div style="height:4px; width:88%; background:#e5e7eb; margin-bottom:10px;"></div>
+              <div style="height:5px; width:50%; background:#167c72;"></div>
+            </div>
+            <div class="lp-tpl-meta">
+              <div><strong>Examples Library</strong><span>Student &amp; fresher guides</span></div>
+              <span class="lp-text-link">Browse &rarr;</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Job Application Tracker Preview -->
+    <section class="lp-band lp-band-white rq-reveal">
+      <div class="container">
+        <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:14px;">
+          <div>
+            <span class="lp-eyebrow">Job Application Tracker</span>
+            <h2 class="lp-h2" style="margin-bottom:0;">Replace messy spreadsheets with a clean pipeline</h2>
+          </div>
+          <a href="job-tracker.html" class="btn btn-outline btn-sm">Open Job Tracker</a>
+        </div>
+        <div class="lp-kanban-mini" aria-label="Sample job tracker pipeline">
+          <div class="lp-km-col">
+            <p class="lp-km-title">Saved</p>
+            <div class="lp-km-item"><strong>Python Intern</strong><span>Remote · Follow-up Fri</span></div>
+          </div>
+          <div class="lp-km-col">
+            <p class="lp-km-title">Applied</p>
+            <div class="lp-km-item"><strong>Junior Backend Dev</strong><span>Hyderabad · Applied Nov 24</span></div>
+          </div>
+          <div class="lp-km-col">
+            <p class="lp-km-title">Interview</p>
+            <div class="lp-km-item"><strong>SWE Intern</strong><span>Technical Round</span></div>
+          </div>
+          <div class="lp-km-col">
+            <p class="lp-km-title">Offer</p>
+            <div class="lp-km-item"><strong>Summer Intern</strong><span>Track &amp; compare locally</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Career Development Tools (Structured 2x2 Grid with crisp SVG icons) -->
+    <section class="lp-band rq-reveal" id="career-tools">
+      <div class="container">
+        <span class="lp-eyebrow">Complete Career Toolkit</span>
+        <h2 class="lp-h2">Everything else you need in one workspace</h2>
+        <div class="lp-tools-list">
+          <a href="cover-letter.html" class="lp-tool-cell">
+            <div class="lp-tool-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div>
+              <h3>Cover Letter Builder</h3>
+              <p>Rule-based templates tailored with your verified resume skills and company name. Edit and save as PDF.</p>
+              <span class="lp-text-link">Write Cover Letter &rarr;</span>
+            </div>
+          </a>
+          <a href="interview-prep.html" class="lp-tool-cell">
+            <div class="lp-tool-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <div>
+              <h3>Interview Preparation</h3>
+              <p>Practice HR, Technical, and Behavioral questions for Python, Java, SQL, Web, Data &amp; AI/ML roles.</p>
+              <span class="lp-text-link">Start Practice &rarr;</span>
+            </div>
+          </a>
+          <a href="portfolio-builder.html" class="lp-tool-cell">
+            <div class="lp-tool-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </div>
+            <div>
+              <h3>Portfolio Website Builder</h3>
+              <p>Turn your projects, GitHub links, and skills into a clean standalone HTML portfolio page.</p>
+              <span class="lp-text-link">Build Portfolio &rarr;</span>
+            </div>
+          </a>
+          <a href="resume-history.html" class="lp-tool-cell">
+            <div class="lp-tool-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div>
+              <h3>Resume History &amp; Versions</h3>
+              <p>Search, sort, revisit old analysis reports, and compare tailored resume versions in local SQLite.</p>
+              <span class="lp-text-link">View History &rarr;</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. FAQ -->
+    <section class="lp-band lp-band-white rq-reveal" id="faq">
+      <div class="container">
+        <div style="text-align:center; margin-bottom:28px;">
+          <span class="lp-eyebrow">Questions</span>
+          <h2 class="lp-h2">Frequently Asked Questions</h2>
+        </div>
+        <div class="lp-faq">
+          <div class="lp-faq-row">
+            <button type="button" class="lp-faq-btn" aria-expanded="false" aria-controls="faq-1">
+              <span>Does ResumeIQ require paid AI API keys?</span><span>+</span>
+            </button>
+            <div class="lp-faq-panel" id="faq-1" hidden>No. ResumeIQ runs in Demo Mode with local rule-based analysis, ATS checklists, skills matching, job recommendations, and SQLite storage.</div>
+          </div>
+          <div class="lp-faq-row">
+            <button type="button" class="lp-faq-btn" aria-expanded="false" aria-controls="faq-2">
+              <span>Where is my resume and job tracking data stored?</span><span>+</span>
+            </button>
+            <div class="lp-faq-panel" id="faq-2" hidden>Locally on your computer in SQLite (backend/database/resumeiq.db) and your browser storage. Nothing is sent to external services.</div>
+          </div>
+          <div class="lp-faq-row">
+            <button type="button" class="lp-faq-btn" aria-expanded="false" aria-controls="faq-3">
+              <span>How does Indian language switching work?</span><span>+</span>
+            </button>
+            <div class="lp-faq-panel" id="faq-3" hidden>You can select English or any of the 22 Scheduled Languages of India (with RTL layout for Urdu). UI labels translate immediately while your private resume text stays untouched.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. Final CTA -->
+    <section class="lp-band lp-band-navy">
+      <div class="container" style="text-align:center; max-width:680px;">
+        <h2 class="lp-h2">Start organizing your next career step today</h2>
+        <p class="lp-lead" style="margin-bottom:26px;">Upload a PDF resume or open the Career Command Center to manage applications and build tailored versions.</p>
+        <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+          <a href="analyze.html" class="btn btn-primary btn-lg" data-i18n="action.analyzeResume">Analyze My Resume</a>
+          <a href="dashboard.html" class="btn btn-outline btn-lg" style="color:#ffffff; border-color:rgba(255,255,255,0.32);" data-i18n="nav.dashboard">Open Dashboard</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 11. Footer -->
+  <footer class="lp-footer">
+    <div class="container">
+      <div class="lp-footer-grid">
+        <div>
+          <a href="#home" class="brand" style="margin-bottom:10px; display:inline-flex;">
+            <span class="brand-name">Resume<span class="brand-accent">IQ</span></span>
+          </a>
+          <p style="font-size:0.86rem; color:var(--text-secondary); max-width:290px;">
+            A local-first resume analysis and career workspace for students and early-career builders.
+          </p>
+        </div>
+        <div>
+          <h4>Resume Tools</h4>
+          <ul>
+            <li><a href="analyze.html">Analyze Resume</a></li>
+            <li><a href="resume-improvement.html">Resume Improvement</a></li>
+            <li><a href="resume-builder.html">Resume Builder</a></li>
+            <li><a href="resume-examples.html">Resume Examples</a></li>
+            <li><a href="resume-history.html">Resume History</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Job &amp; Matching</h4>
+          <ul>
+            <li><a href="skills-gap.html">Skills Gap Analysis</a></li>
+            <li><a href="job-match.html">Job Description Match</a></li>
+            <li><a href="job-recommendations.html">Job Recommendations</a></li>
+            <li><a href="job-tracker.html">Job Application Tracker</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Career Prep</h4>
+          <ul>
+            <li><a href="cover-letter.html">Cover Letter Builder</a></li>
+            <li><a href="interview-prep.html">Interview Preparation</a></li>
+            <li><a href="career-roadmap.html">Career Roadmap</a></li>
+            <li><a href="portfolio-builder.html">Portfolio Builder</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="lp-footer-bottom">
+        <span>ResumeIQ &copy; 2026 — Local-First Career Platform (Demo Mode &amp; Rule-Based Tools)</span>
+        <span>HTML · CSS · Vanilla JS · Flask · SQLite</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/platform.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

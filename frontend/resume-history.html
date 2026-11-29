@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="View, search, sort, and manage your locally saved ResumeIQ analysis history.">
+  <title>Resume History – ResumeIQ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/resume-history.css">
+  <link rel="stylesheet" href="css/theme.css">
+</head>
+<body class="dashboard-body">
+  <a class="skip-link" href="#history-main">Skip to resume history</a>
+
+  <div class="app-shell">
+    <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="history-sidebar" aria-label="Dashboard navigation">
+      <div class="sidebar-header">
+        <a href="index.html" class="brand" aria-label="ResumeIQ Landing Page">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="3" y="2.5" width="14" height="19" rx="2.5" stroke="currentColor" stroke-width="2"/>
+              <path d="M7 8H13M7 12H13M7 16H10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="17.5" cy="17.5" r="4" fill="#6D28D9" stroke="#FFFFFF" stroke-width="1.5"/>
+              <path d="M16 17.5L17 18.5L19.2 16.3" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="brand-name">Resume<span class="brand-accent">IQ</span></span>
+        </a>
+        <button type="button" class="sidebar-close" id="sidebar-close" aria-label="Close navigation sidebar">&times;</button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <p class="sidebar-label">Workspace</p>
+        <ul class="sidebar-menu">
+          <li>
+            <a href="dashboard.html" class="sidebar-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="9" rx="1"/>
+                <rect x="14" y="3" width="7" height="5" rx="1"/>
+                <rect x="14" y="12" width="7" height="9" rx="1"/>
+                <rect x="3" y="16" width="7" height="5" rx="1"/>
+              </svg>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li>
+            <a href="analyze.html" class="sidebar-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="12" y1="18" x2="12" y2="12"/>
+                <line x1="9" y1="15" x2="15" y2="15"/>
+              </svg>
+              <span>Analyze Resume</span>
+            </a>
+          </li>
+          <li>
+            <a href="skills-gap.html" class="sidebar-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/>
+                <circle cx="12" cy="12" r="4"/>
+              </svg>
+              <span>Skills Gap Analysis</span>
+            </a>
+          </li>
+          <li>
+            <a href="job-match.html" class="sidebar-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="16" rx="2"/>
+                <path d="M7 9h10"/>
+                <path d="M7 13h6"/>
+              </svg>
+              <span>Job Description Match</span>
+            </a>
+          </li>
+          <li>
+            <a href="job-recommendations.html" class="sidebar-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="7" width="20" height="14" rx="2"/>
+                <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>
+              </svg>
+              <span>Job Recommendations</span>
+            </a>
+          </li>
+          <li>
+            <a href="resume-improvement.html" class="sidebar-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 20h9"/>
+                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+              </svg>
+              <span>Resume Improvement</span>
+            </a>
+          </li>
+          <li>
+            <a href="resume-builder.html" class="sidebar-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="16" y1="13" x2="8" y2="13"/>
+                <line x1="16" y1="17" x2="8" y2="17"/>
+                <polyline points="10 9 9 9 8 9"/>
+              </svg>
+              <span>Resume Builder</span>
+            </a>
+          </li>
+          <li>
+            <a href="resume-history.html" class="sidebar-link is-active" aria-current="page">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+              </svg>
+              <span>Resume History</span>
+            </a>
+          </li>
+        </ul>
+
+        <p class="sidebar-label">Account</p>
+        <ul class="sidebar-menu">
+          <li>
+            <a href="dashboard.html#profile" class="sidebar-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                <circle cx="12" cy="7" r="4"/>
+              </svg>
+              <span>Profile</span>
+            </a>
+          </li>
+          <li>
+            <a href="dashboard.html#settings" class="sidebar-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+              </svg>
+              <span>Settings</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="index.html" class="sidebar-home-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 18l-6-6 6-6"/>
+          </svg>
+          <span>Back to Landing Page</span>
+        </a>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header class="dash-header">
+        <div class="dash-header-left">
+          <button type="button" class="sidebar-toggle" id="sidebar-toggle" aria-controls="history-sidebar" aria-expanded="false" aria-label="Open navigation sidebar">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <line x1="3" y1="12" x2="21" y2="12"/>
+              <line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+          <div>
+            <h1 class="dash-header-title">Resume History</h1>
+            <p class="dash-header-subtitle">Locally saved resume analyses stored in SQLite on your computer</p>
+          </div>
+        </div>
+        <div class="dash-header-right">
+          <a href="analyze.html" class="btn btn-primary btn-sm">Analyze New Resume</a>
+        </div>
+      </header>
+
+      <main class="dash-content" id="history-main">
+        <div class="hist-privacy-note" role="note">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+          <span><strong>Local Storage Only:</strong> Your resume analysis history is saved in a local SQLite database on this computer and is never sent to external servers.</span>
+        </div>
+
+        <!-- Toolbar -->
+        <div class="card hist-toolbar">
+          <div class="hist-search-wrap">
+            <label for="hist-search" class="sr-only">Search resumes by filename</label>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input type="search" id="hist-search" class="hist-search-input" placeholder="Search resumes by filename…" autocomplete="off">
+          </div>
+          <div class="hist-sort-wrap">
+            <label for="hist-sort" class="hist-sort-label">Sort:</label>
+            <select id="hist-sort" class="hist-sort-select">
+              <option value="newest">Newest First</option>
+              <option value="oldest">Oldest First</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Error banner -->
+        <div class="card hist-error" id="hist-error" hidden role="alert">
+          <span id="hist-error-text">Unable to load resume history.</span>
+        </div>
+
+        <!-- Loading -->
+        <div class="hist-loading" id="hist-loading">
+          <div class="hist-spinner" aria-hidden="true"></div>
+          <p>Loading saved resume analyses…</p>
+        </div>
+
+        <!-- Empty state -->
+        <div class="empty-state" id="hist-empty" hidden>
+          <div class="empty-icon" aria-hidden="true">
+            <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+          </div>
+          <h2 class="empty-title" id="hist-empty-title">No Saved Resumes Yet</h2>
+          <p class="empty-text" id="hist-empty-text">Upload and analyze a PDF resume to automatically save its score, skills, and report here.</p>
+          <div class="empty-actions">
+            <a href="analyze.html" class="btn btn-primary">Analyze Your First Resume</a>
+          </div>
+        </div>
+
+        <!-- History Table Card -->
+        <div class="card hist-table-card" id="hist-table-card" hidden>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Resume Filename</th>
+                  <th>Date Analyzed</th>
+                  <th>Score</th>
+                  <th>Mode</th>
+                  <th class="col-action">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="hist-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Delete confirmation modal -->
+  <div class="hist-modal-overlay" id="hist-delete-modal" hidden role="dialog" aria-modal="true" aria-labelledby="hist-delete-title">
+    <div class="hist-modal">
+      <h2 class="hist-modal-title" id="hist-delete-title">Delete Analysis Record?</h2>
+      <p class="hist-modal-desc" id="hist-delete-desc">Are you sure you want to delete this saved resume analysis? This action cannot be undone.</p>
+      <div class="hist-modal-actions">
+        <button type="button" class="btn btn-outline btn-sm" id="hist-delete-cancel">Cancel</button>
+        <button type="button" class="btn btn-danger btn-sm" id="hist-delete-confirm">Delete Record</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/resume-history.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/platform.js"></script>
+</body>
+</html>

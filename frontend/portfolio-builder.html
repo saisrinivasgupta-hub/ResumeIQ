@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Student & beginner Portfolio Website Builder with live preview and HTML export in ResumeIQ.">
+  <title>Portfolio Builder – ResumeIQ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/career-tools.css">
+</head>
+<body class="dashboard-body">
+  <a class="skip-link" href="#pb-main">Skip to portfolio builder</a>
+  <div class="app-shell">
+    <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+    <aside class="sidebar" id="pb-sidebar" aria-label="Dashboard navigation">
+      <div class="sidebar-header">
+        <a href="index.html" class="brand"><span class="brand-name">Resume<span class="brand-accent">IQ</span></span></a>
+        <button type="button" class="sidebar-close" id="sidebar-close" aria-label="Close navigation sidebar">&times;</button>
+      </div>
+      <nav class="sidebar-nav"></nav>
+      <div class="sidebar-footer">
+        <a href="index.html" class="sidebar-home-link"><span data-i18n="nav.backHome">Back to Landing Page</span></a>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header class="dash-header">
+        <div class="dash-header-left">
+          <button type="button" class="sidebar-toggle" id="sidebar-toggle" aria-controls="pb-sidebar" aria-expanded="false" aria-label="Open navigation sidebar">☰</button>
+          <div>
+            <h1 class="dash-header-title" data-i18n="nav.portfolio">Portfolio Website Builder</h1>
+            <p class="dash-header-subtitle">Build a clean personal developer site with live preview &amp; HTML export</p>
+          </div>
+        </div>
+        <div class="dash-header-right">
+          <button type="button" class="btn btn-outline btn-sm" id="pb-export-btn">Download HTML</button>
+          <button type="button" class="btn btn-primary btn-sm" id="pb-print-btn" data-i18n="action.printPdf">Print / Save as PDF</button>
+        </div>
+      </header>
+
+      <main class="dash-main" id="pb-main">
+        <div class="ct-grid-2">
+          <section class="ct-card">
+            <h2 style="margin:0 0 14px; font-size:1.05rem;">Portfolio Content</h2>
+            <div class="ct-stack" style="gap:12px;">
+              <div class="ct-field">
+                <label for="pb-theme">Portfolio Theme</label>
+                <select id="pb-theme">
+                  <option value="indigo">Modern Navy &amp; Indigo</option>
+                  <option value="emerald">Minimal Slate &amp; Emerald</option>
+                  <option value="violet">Creative Violet &amp; Cyan</option>
+                </select>
+              </div>
+              <div class="ct-field"><label for="pb-name">Full Name</label><input type="text" id="pb-name" placeholder="e.g., Aarav Sharma"></div>
+              <div class="ct-field"><label for="pb-tagline">Headline / Role</label><input type="text" id="pb-tagline" placeholder="e.g., CS Student &amp; Python/Flask Developer"></div>
+              <div class="ct-field"><label for="pb-intro">Personal Introduction</label><textarea id="pb-intro" placeholder="Write a short bio about what you enjoy building..."></textarea></div>
+              <div class="ct-field"><label for="pb-skills">Skills</label><input type="text" id="pb-skills" placeholder="Python, Flask, HTML, CSS, JavaScript, SQL"></div>
+              <div class="ct-field"><label for="pb-projects">Projects</label><textarea id="pb-projects" placeholder="ResumeIQ — PDF analyzer &amp; career workspace&#10;Weather App — Open data dashboard"></textarea></div>
+              <div class="ct-field"><label for="pb-edu">Education &amp; Certifications</label><textarea id="pb-edu" placeholder="B.Tech CSE (2025) | AWS Cloud Practitioner"></textarea></div>
+              <div class="ct-field"><label for="pb-github">GitHub URL</label><input type="url" id="pb-github" placeholder="https://github.com/username"></div>
+              <div class="ct-field"><label for="pb-linkedin">LinkedIn URL</label><input type="url" id="pb-linkedin" placeholder="https://linkedin.com/in/username"></div>
+              <div class="ct-field"><label for="pb-contact">Contact Email</label><input type="email" id="pb-contact" placeholder="you@example.com"></div>
+            </div>
+          </section>
+
+          <section class="ct-card">
+            <h2 style="margin:0 0 12px; font-size:1.05rem;">Live Portfolio Preview</h2>
+            <div id="pb-preview" class="ct-printable" style="border:1px solid var(--border-color); border-radius:12px; overflow:hidden; background:#fff; color:#0f172a;"></div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/platform.js"></script>
+  <script src="js/portfolio-builder.js"></script>
+</body>
+</html>

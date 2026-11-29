@@ -1,0 +1,15 @@
+# Core web framework
+Flask>=3.0.0
+
+# Environment variable management
+python-dotenv>=1.0.0
+
+# PDF text extraction
+PyMuPDF>=1.24.0
+
+# Google Gemini AI SDK & response validation
+google-genai>=3.5.0
+pydantic>=2.12.5
+
+# Testing
+pytest>=8.0.0

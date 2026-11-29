@@ -1,0 +1,518 @@
+/* =========================================================
+   ResumeIQ Unified Design System, Light/Dark Theme & Motion
+   ========================================================= */
+
+:root {
+  --accent-cyan: #167c72;
+  --accent-cyan-soft: #eaf4f2;
+  --accent-gradient: linear-gradient(135deg, #172b3a 0%, #167c72 100%);
+  --surface-glass: rgba(255, 255, 255, 0.94);
+  --surface-elevated: #ffffff;
+  --card-bg: #ffffff;
+  --input-bg: #ffffff;
+  --code-bg: #f1f3f5;
+  --shadow-lg: 0 16px 38px rgba(23, 33, 43, 0.08);
+  --transition-fast: 160ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-med: 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme="dark"] {
+  --bg-page: #0d131a;
+  --bg-muted: #0d131a;
+  --bg-surface: #131c26;
+  --bg-subtle: #1a2532;
+  --surface-glass: rgba(19, 28, 38, 0.94);
+  --surface-elevated: #17222e;
+  --card-bg: #131c26;
+  --input-bg: #0f1720;
+  --code-bg: #1a2532;
+
+  --text-primary: #f3f6f8;
+  --text-secondary: #b7c2cc;
+  --text-muted: #8b98a5;
+
+  --accent-blue: #22a396;
+  --accent-blue-hover: #2bb8aa;
+  --accent-violet: #22a396;
+  --accent-violet-soft: rgba(34, 163, 150, 0.16);
+  --accent-blue-soft: rgba(34, 163, 150, 0.16);
+  --accent-cyan: #22a396;
+  --accent-cyan-soft: rgba(34, 163, 150, 0.16);
+
+  --border-color: #23303e;
+  --border-strong: #324254;
+
+  --success-bg: rgba(22, 163, 74, 0.18);
+  --success-text: #4ade80;
+  --warn-bg: rgba(217, 119, 6, 0.18);
+  --warn-text: #fbbf24;
+  --error-bg: rgba(220, 38, 38, 0.18);
+  --error-text: #f87171;
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.45);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 22px 50px rgba(0, 0, 0, 0.6);
+}
+
+body,
+.site-header,
+.sidebar,
+.dash-header,
+.card,
+.stat-card,
+.ct-card,
+.modal-card,
+input,
+select,
+textarea {
+  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+
+/* Complete Dark Mode Surface Coverage */
+[data-theme="dark"] .site-header {
+  background-color: rgba(11, 17, 32, 0.92);
+  border-bottom-color: var(--border-color);
+}
+
+[data-theme="dark"] .sidebar,
+[data-theme="dark"] .dash-header {
+  background-color: var(--bg-surface);
+  border-color: var(--border-color);
+}
+
+[data-theme="dark"] .card,
+[data-theme="dark"] .ct-card,
+[data-theme="dark"] .stat-card,
+[data-theme="dark"] .rec-card,
+[data-theme="dark"] .rec-portal-card,
+[data-theme="dark"] .imp-section-card,
+[data-theme="dark"] .imp-modal,
+[data-theme="dark"] .hist-modal,
+[data-theme="dark"] .modal-card,
+[data-theme="dark"] .table-card,
+[data-theme="dark"] .preview-window,
+[data-theme="dark"] .action-card,
+[data-theme="dark"] .drop-zone,
+[data-theme="dark"] .file-card,
+[data-theme="dark"] .report-panel,
+[data-theme="dark"] .breakdown-item {
+  background-color: var(--card-bg) !important;
+  border-color: var(--border-color) !important;
+  color: var(--text-primary);
+}
+
+/* Keep printable resume/cover-letter/portfolio paper white */
+[data-theme="dark"] .builder-preview,
+[data-theme="dark"] .ct-doc-preview {
+  background: #ffffff !important;
+  color: #101828 !important;
+}
+
+[data-theme="dark"] input,
+[data-theme="dark"] select,
+[data-theme="dark"] textarea,
+[data-theme="dark"] .rec-search-input,
+[data-theme="dark"] .hist-search-input,
+[data-theme="dark"] .hist-sort-select,
+[data-theme="dark"] .search-input,
+[data-theme="dark"] .imp-modal-textarea {
+  background-color: var(--input-bg) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-strong) !important;
+}
+
+[data-theme="dark"] input::placeholder,
+[data-theme="dark"] textarea::placeholder {
+  color: var(--text-muted);
+}
+
+[data-theme="dark"] .data-table th,
+[data-theme="dark"] .data-table td,
+[data-theme="dark"] .analyses-table th,
+[data-theme="dark"] .analyses-table td {
+  border-color: var(--border-color);
+  color: var(--text-secondary);
+}
+
+[data-theme="dark"] .data-table th,
+[data-theme="dark"] .analyses-table th {
+  background-color: var(--bg-subtle);
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .btn-outline,
+[data-theme="dark"] .btn-ghost,
+[data-theme="dark"] .btn-danger-outline {
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+  background-color: transparent;
+}
+
+[data-theme="dark"] .btn-outline:hover,
+[data-theme="dark"] .btn-ghost:hover {
+  background-color: var(--bg-subtle);
+}
+
+[data-theme="dark"] .rec-disclaimer-bar,
+[data-theme="dark"] .imp-disclaimer,
+[data-theme="dark"] .builder-disclaimer,
+[data-theme="dark"] .hist-privacy-note,
+[data-theme="dark"] .demo-banner,
+[data-theme="dark"] .ct-note {
+  background-color: rgba(34, 163, 150, 0.12) !important;
+  border-color: rgba(34, 163, 150, 0.3) !important;
+  color: #ccfbf1 !important;
+}
+
+[data-theme="dark"] .imp-verb-tag,
+[data-theme="dark"] .imp-check-item,
+[data-theme="dark"] .imp-suggestion-item,
+[data-theme="dark"] .imp-modal-content {
+  background-color: var(--bg-subtle);
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+
+[data-theme="dark"] .empty-state {
+  background-color: var(--card-bg);
+  border-color: var(--border-strong);
+}
+
+[data-theme="dark"] .sidebar-link:hover {
+  background-color: var(--bg-subtle);
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .sidebar-link.is-active {
+  background-color: var(--accent-blue-soft);
+  color: #5eead4;
+}
+
+/* Global Utility Controls */
+.rq-global-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rq-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 11px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform var(--transition-fast), border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.rq-icon-btn:hover {
+  border-color: var(--accent-blue);
+  background: var(--accent-blue-soft);
+  transform: translateY(-1px);
+}
+
+/* Welcome Language Modal */
+.rq-lang-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(16, 24, 40, 0.72);
+  backdrop-filter: blur(6px);
+}
+
+.rq-lang-overlay[hidden] {
+  display: none !important;
+}
+
+.rq-lang-modal {
+  width: 100%;
+  max-width: 460px;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: 28px;
+  box-shadow: var(--shadow-lg);
+}
+
+.rq-lang-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.25rem;
+  font-weight: 800;
+  margin-bottom: 14px;
+}
+
+.rq-lang-title {
+  margin: 0 0 6px;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.rq-lang-sub {
+  margin: 0 0 16px;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.rq-lang-select {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--input-bg);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.95rem;
+  margin-bottom: 10px;
+}
+
+.rq-lang-note {
+  margin: 0 0 20px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.rq-lang-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* Toast notifications */
+.rq-toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 9500;
+  background: #101828;
+  color: #f8fafc;
+  padding: 11px 18px;
+  border-radius: 8px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  box-shadow: var(--shadow-md);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity 220ms ease, transform 220ms ease;
+}
+
+.rq-toast.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Scroll Reveal */
+.rq-reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 460ms cubic-bezier(0.22, 1, 0.36, 1), transform 460ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rq-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.sidebar-label {
+  margin-top: 14px;
+  margin-bottom: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .rq-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+
+/* ── Searchable Language Dropdown ─────────────────────────────────────────── */
+.rq-lang-wrap {
+  position: relative;
+  display: inline-block;
+}
+
+.rq-lang-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 290px;
+  max-height: 380px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  box-shadow: var(--shadow-lg);
+  z-index: 9600;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: rqDropIn 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rq-lang-menu[hidden] {
+  display: none !important;
+}
+
+@keyframes rqDropIn {
+  from { opacity: 0; transform: translateY(-6px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.rq-lang-search-box {
+  padding: 10px;
+  border-bottom: 1px solid var(--border-color);
+  background: var(--bg-muted);
+}
+
+.rq-lang-search {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: 7px;
+  background: var(--input-bg);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.84rem;
+  outline: none;
+}
+
+.rq-lang-search:focus {
+  border-color: var(--accent-blue);
+}
+
+.rq-lang-list {
+  list-style: none;
+  margin: 0;
+  padding: 6px;
+  overflow-y: auto;
+  max-height: 300px;
+  display: grid;
+  gap: 2px;
+}
+
+.rq-lang-opt {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.85rem;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 120ms ease;
+}
+
+.rq-lang-opt:hover,
+.rq-lang-opt:focus-visible {
+  background: var(--bg-subtle);
+  outline: none;
+}
+
+.rq-lang-opt.is-selected {
+  background: var(--accent-blue-soft);
+  color: var(--accent-blue);
+  font-weight: 700;
+}
+
+.rq-lang-opt-meta {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.rq-lang-opt-eng {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* ── Native Indic & Urdu Font Fallbacks ───────────────────────────────────── */
+html:not([lang="en"]) body {
+  font-family: "Inter", "Noto Sans", "Noto Sans Telugu", "Noto Sans Devanagari",
+    "Noto Sans Tamil", "Noto Sans Malayalam", "Noto Sans Kannada", "Noto Sans Bengali",
+    "Noto Sans Gujarati", "Noto Sans Gurmukhi", "Noto Sans Oriya", "Nirmala UI",
+    "Segoe UI", system-ui, sans-serif;
+}
+
+html[lang="ur"] body {
+  font-family: "Noto Nastaliq Urdu", "Segoe UI", Tahoma, Arial, sans-serif;
+  line-height: 1.85;
+}
+
+/* ── RTL Support (Urdu & RTL scripts) ─────────────────────────────────────── */
+[dir="rtl"] .sidebar {
+  border-right: none;
+  border-left: 1px solid var(--border-color);
+}
+
+[dir="rtl"] .rq-lang-menu {
+  right: auto;
+  left: 0;
+}
+
+[dir="rtl"] .rq-lang-opt {
+  text-align: right;
+}
+
+[dir="rtl"] .rq-toast {
+  right: auto;
+  left: 24px;
+}
+
+[dir="rtl"] .data-table th,
+[dir="rtl"] .data-table td,
+[dir="rtl"] .analyses-table th,
+[dir="rtl"] .analyses-table td {
+  text-align: right;
+}
+
+[dir="rtl"] .col-action {
+  text-align: left;
+}
+
+[dir="rtl"] .lp-faq-btn {
+  text-align: right;
+}
+
+@media (max-width: 640px) {
+  .rq-lang-menu {
+    position: fixed;
+    top: 64px;
+    left: 12px;
+    right: 12px;
+    width: auto;
+    max-height: 70vh;
+  }
+}
