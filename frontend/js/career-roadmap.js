@@ -6,9 +6,12 @@
 
 document.addEventListener("DOMContentLoaded", () => {
   const API_BASE_URL =
-    window.location.protocol === "http:" && window.location.port === "5000"
-      ? ""
-      : "http://127.0.0.1:5000";
+    window.location.protocol === "file:" ||
+    ((window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost") &&
+      window.location.port &&
+      window.location.port !== "5000")
+      ? "http://127.0.0.1:5000"
+      : "";
 
   const sidebar = document.getElementById("rm-sidebar");
   const sidebarToggle = document.getElementById("sidebar-toggle");

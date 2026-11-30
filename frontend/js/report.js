@@ -2,9 +2,12 @@ document.addEventListener("DOMContentLoaded", () => {
   const EXTRACTED_STORAGE_KEY = "resumeiq_extracted_pdf";
   const REPORT_CACHE_KEY = "resumeiq_latest_report";
   const API_BASE_URL =
-    window.location.protocol === "http:" && window.location.port === "5000"
-      ? ""
-      : "http://127.0.0.1:5000";
+    window.location.protocol === "file:" ||
+    ((window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost") &&
+      window.location.port &&
+      window.location.port !== "5000")
+      ? "http://127.0.0.1:5000"
+      : "";
 
   /* Mobile Sidebar */
   const sidebar = document.getElementById("report-sidebar");
@@ -397,8 +400,9 @@ document.addEventListener("DOMContentLoaded", () => {
       renderReport(payload.filename || extractedData.filename, payload.report);
     } catch {
       showError(
-        "Could not connect to the ResumeIQ Flask backend at http://127.0.0.1:5000. " +
-          "Please make sure python app.py is running and try again."
+        API_BASE_URL
+          ? `Could not connect to the ResumeIQ Flask backend at ${API_BASE_URL}. Please make sure python app.py is running and try again.`
+          : "Could not connect to the ResumeIQ backend. Please refresh or try again in a moment."
       );
     }
   }
@@ -425,8 +429,9 @@ document.addEventListener("DOMContentLoaded", () => {
       renderReport(payload.item.filename, payload.item.report);
     } catch {
       showError(
-        "Could not connect to the ResumeIQ Flask backend at http://127.0.0.1:5000. " +
-          "Please make sure python app.py is running and try again."
+        API_BASE_URL
+          ? `Could not connect to the ResumeIQ Flask backend at ${API_BASE_URL}. Please make sure python app.py is running and try again.`
+          : "Could not connect to the ResumeIQ backend. Please refresh or try again in a moment."
       );
     }
   }

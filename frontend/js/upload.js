@@ -247,9 +247,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
   /* Analyze Button: Validate, POST to Flask Backend, and Open Preview */
   const API_BASE_URL =
-    window.location.protocol === "http:" && window.location.port === "5000"
-      ? ""
-      : "http://127.0.0.1:5000";
+    window.location.protocol === "file:" ||
+    ((window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost") &&
+      window.location.port &&
+      window.location.port !== "5000")
+      ? "http://127.0.0.1:5000"
+      : "";
 
   function setLoadingState(loading) {
     isProcessing = loading;
@@ -310,8 +313,9 @@ document.addEventListener("DOMContentLoaded", () => {
         window.location.href = "preview.html";
       } catch {
         showError(
-          "Could not reach the ResumeIQ backend at http://127.0.0.1:5000. " +
-            "Please start the Flask server (python app.py) and try again."
+          API_BASE_URL
+            ? `Could not reach the ResumeIQ backend at ${API_BASE_URL}. Please start the Flask server (python app.py) and try again.`
+            : "Could not reach the ResumeIQ backend. Please refresh or try again in a moment."
         );
         if (selectedStatus) {
           selectedStatus.textContent = "Backend Offline";

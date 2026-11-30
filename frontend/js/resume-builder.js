@@ -268,9 +268,12 @@ document.addEventListener("DOMContentLoaded", () => {
 // --- Phase 5 Upgrade: Templates, Styling, Section Visibility & Multiple Resume Versions ---
 (function () {
   const API_BASE_URL =
-    window.location.protocol === "http:" && window.location.port === "5000"
-      ? ""
-      : "http://127.0.0.1:5000";
+    window.location.protocol === "file:" ||
+    ((window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost") &&
+      window.location.port &&
+      window.location.port !== "5000")
+      ? "http://127.0.0.1:5000"
+      : "";
 
   const previewEl = document.getElementById("builder-preview");
   const tplEl = document.getElementById("b-template");

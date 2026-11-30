@@ -7,9 +7,12 @@
 "use strict";
 
 const API_BASE_URL =
-  window.location.protocol === "http:" && window.location.port === "5000"
-    ? ""
-    : "http://127.0.0.1:5000";
+  window.location.protocol === "file:" ||
+  ((window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost") &&
+    window.location.port &&
+    window.location.port !== "5000")
+    ? "http://127.0.0.1:5000"
+    : "";
 
 // --- DOM refs ---
 const emptyState  = document.getElementById("rec-empty-state");
