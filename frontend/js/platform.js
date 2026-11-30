@@ -184,13 +184,6 @@
           <span data-lang-label>${currentLang}</span>
           ${CHEVRON_SVG}
         </button>
-        <div class="rq-lang-menu" id="rq-lang-menu" hidden data-no-translate>
-          <div class="rq-lang-search-box">
-            <label for="rq-lang-search" class="sr-only">Search language</label>
-            <input type="search" id="rq-lang-search" class="rq-lang-search" placeholder="Search language…" autocomplete="off">
-          </div>
-          <ul class="rq-lang-list" id="rq-lang-list" role="listbox" aria-label="Available languages"></ul>
-        </div>
       </div>
       <button type="button" class="rq-icon-btn" data-theme-toggle aria-pressed="false" title="Toggle Dark/Light Mode">
         <span data-theme-icon aria-hidden="true">${SVG_MOON}</span>
@@ -200,10 +193,51 @@
 
     target.prepend(wrap);
 
+    // Portal dropdown menu to document.body so header backdrop-filter/overflow never clips it
+    let menu = document.getElementById("rq-lang-menu");
+    if (!menu) {
+      menu = document.createElement("div");
+      menu.className = "rq-lang-menu";
+      menu.id = "rq-lang-menu";
+      menu.hidden = true;
+      menu.setAttribute("data-no-translate", "");
+      menu.innerHTML = `
+        <div class="rq-lang-search-box">
+          <label for="rq-lang-search" class="sr-only">Search language</label>
+          <input type="search" id="rq-lang-search" class="rq-lang-search" placeholder="Search language…" autocomplete="off">
+        </div>
+        <ul class="rq-lang-list" id="rq-lang-list" role="listbox" aria-label="Available languages"></ul>
+      `;
+      document.body.appendChild(menu);
+    }
+
     const trigger = wrap.querySelector("#rq-lang-trigger");
-    const menu = wrap.querySelector("#rq-lang-menu");
-    const searchInput = wrap.querySelector("#rq-lang-search");
-    const listEl = wrap.querySelector("#rq-lang-list");
+    const searchInput = menu.querySelector("#rq-lang-search");
+    const listEl = menu.querySelector("#rq-lang-list");
+
+    function positionMenu() {
+      const rect = trigger.getBoundingClientRect();
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const isRtl = document.documentElement.getAttribute("dir") === "rtl";
+      const menuWidth = vw <= 640 ? Math.min(340, vw - 24) : 300;
+      const top = Math.min(vh - 120, Math.max(8, rect.bottom + 8));
+
+      let left;
+      if (vw <= 640) {
+        left = Math.max(12, (vw - menuWidth) / 2);
+      } else if (isRtl) {
+        left = Math.max(12, Math.min(vw - menuWidth - 12, rect.left));
+      } else {
+        left = Math.max(12, Math.min(vw - menuWidth - 12, rect.right - menuWidth));
+      }
+
+      menu.style.width = `${menuWidth}px`;
+      menu.style.top = `${top}px`;
+      menu.style.left = `${left}px`;
+      menu.style.right = "auto";
+      menu.style.maxHeight = `${Math.max(220, Math.min(390, vh - top - 16))}px`;
+    }
 
     function renderLangOptions(filter = "") {
       if (!window.ResumeIQI18n) return;
@@ -211,9 +245,20 @@
       const cur = i18n.getCurrentLanguage();
       const q = filter.trim().toLowerCase();
       const filtered = i18n.SUPPORTED_LANGUAGES.filter(
-        (l) => !q || l.name.toLowerCase().includes(q) || l.native.toLowerCase().includes(q)
+        (l) =>
+          !q ||
+          l.name.toLowerCase().includes(q) ||
+          l.native.toLowerCase().includes(q) ||
+          l.code.toLowerCase().includes(q)
       );
       listEl.innerHTML = "";
+      if (filtered.length === 0) {
+        const emptyLi = document.createElement("li");
+        emptyLi.className = "rq-lang-empty";
+        emptyLi.textContent = "No matching languages found";
+        listEl.appendChild(emptyLi);
+        return;
+      }
       filtered.forEach((lang) => {
         const li = document.createElement("li");
         const btn = document.createElement("button");
@@ -224,7 +269,7 @@
         btn.dataset.langCode = lang.code;
         btn.innerHTML = `
           <span class="rq-lang-opt-meta">
-            <span>${lang.native}</span>
+            <span class="rq-lang-opt-native">${lang.native}</span>
             <span class="rq-lang-opt-eng">${lang.name}</span>
           </span>
           ${lang.code === cur ? CHECK_SVG : ""}
@@ -243,8 +288,13 @@
     function openMenu() {
       renderLangOptions("");
       searchInput.value = "";
+      positionMenu();
       menu.hidden = false;
       trigger.setAttribute("aria-expanded", "true");
+      const selectedOpt = listEl.querySelector(".rq-lang-opt.is-selected");
+      if (selectedOpt) {
+        selectedOpt.scrollIntoView({ block: "nearest" });
+      }
       setTimeout(() => searchInput.focus(), 10);
     }
 
@@ -278,8 +328,15 @@
     });
 
     document.addEventListener("click", (e) => {
-      if (!menu.hidden && !wrap.contains(e.target)) closeMenu();
+      if (!menu.hidden && !wrap.contains(e.target) && !menu.contains(e.target)) closeMenu();
     });
+
+    window.addEventListener("resize", () => {
+      if (!menu.hidden) positionMenu();
+    });
+    window.addEventListener("scroll", () => {
+      if (!menu.hidden) positionMenu();
+    }, { passive: true });
 
     wrap.querySelector("[data-theme-toggle]").addEventListener("click", toggleTheme);
     applyTheme(document.documentElement.getAttribute("data-theme") || getPreferredTheme());

@@ -279,6 +279,11 @@ textarea {
   margin-bottom: 10px;
 }
 
+.rq-lang-select option {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+}
+
 .rq-lang-note {
   margin: 0 0 20px;
   font-size: 0.78rem;
@@ -359,20 +364,28 @@ textarea {
 }
 
 .rq-lang-menu {
-  position: absolute;
-  top: calc(100% + 8px);
-  right: 0;
-  width: 290px;
-  max-height: 380px;
-  background: var(--bg-surface);
-  border: 1px solid var(--border-color);
+  position: fixed;
+  top: 64px;
+  left: 12px;
+  width: 300px;
+  max-height: 390px;
+  background: var(--bg-surface, #ffffff);
+  color: var(--text-primary, #17212b);
+  border: 1px solid var(--border-strong, #d1d5db);
   border-radius: 12px;
-  box-shadow: var(--shadow-lg);
-  z-index: 9600;
+  box-shadow: 0 18px 42px rgba(15, 23, 42, 0.18);
+  z-index: 9800;
   display: flex;
   flex-direction: column;
   overflow: hidden;
   animation: rqDropIn 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme="dark"] .rq-lang-menu {
+  background: #131c26;
+  color: #f3f6f8;
+  border-color: #324254;
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.65);
 }
 
 .rq-lang-menu[hidden] {
@@ -385,39 +398,50 @@ textarea {
 }
 
 .rq-lang-search-box {
+  flex-shrink: 0;
   padding: 10px;
-  border-bottom: 1px solid var(--border-color);
-  background: var(--bg-muted);
+  border-bottom: 1px solid var(--border-color, #e5e7eb);
+  background: var(--bg-muted, #f7f8fa);
+}
+
+[data-theme="dark"] .rq-lang-search-box {
+  background: #0f1720;
+  border-bottom-color: #23303e;
 }
 
 .rq-lang-search {
   width: 100%;
   padding: 8px 10px;
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--border-strong, #d1d5db);
   border-radius: 7px;
-  background: var(--input-bg);
-  color: var(--text-primary);
+  background: var(--input-bg, #ffffff);
+  color: var(--text-primary, #17212b);
   font-family: inherit;
   font-size: 0.84rem;
   outline: none;
 }
 
 .rq-lang-search:focus {
-  border-color: var(--accent-blue);
+  border-color: var(--accent-blue, #167c72);
 }
 
 .rq-lang-list {
+  flex: 1 1 auto;
+  min-height: 0;
   list-style: none;
   margin: 0;
   padding: 6px;
   overflow-y: auto;
-  max-height: 300px;
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: 2px;
+  scrollbar-width: thin;
 }
 
 .rq-lang-opt {
   width: 100%;
+  min-height: 42px;
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -426,24 +450,40 @@ textarea {
   border: none;
   border-radius: 7px;
   background: transparent;
-  color: var(--text-primary);
+  color: var(--text-primary, #17212b);
   font-family: inherit;
-  font-size: 0.85rem;
+  font-size: 0.86rem;
   text-align: left;
   cursor: pointer;
-  transition: background-color 120ms ease;
+  transition: background-color 120ms ease, color 120ms ease;
 }
 
 .rq-lang-opt:hover,
 .rq-lang-opt:focus-visible {
-  background: var(--bg-subtle);
+  background: var(--bg-subtle, #f1f3f5);
+  color: var(--text-primary, #17212b);
   outline: none;
 }
 
 .rq-lang-opt.is-selected {
-  background: var(--accent-blue-soft);
-  color: var(--accent-blue);
+  background: var(--accent-blue-soft, #eaf4f2);
+  color: var(--accent-blue, #167c72);
   font-weight: 700;
+}
+
+[data-theme="dark"] .rq-lang-opt {
+  color: #f3f6f8;
+}
+
+[data-theme="dark"] .rq-lang-opt:hover,
+[data-theme="dark"] .rq-lang-opt:focus-visible {
+  background: #1a2532;
+  color: #ffffff;
+}
+
+[data-theme="dark"] .rq-lang-opt.is-selected {
+  background: rgba(34, 163, 150, 0.18);
+  color: #5eead4;
 }
 
 .rq-lang-opt-meta {
@@ -452,10 +492,25 @@ textarea {
   line-height: 1.25;
 }
 
+.rq-lang-opt-native {
+  font-weight: 600;
+}
+
 .rq-lang-opt-eng {
   font-size: 0.72rem;
-  color: var(--text-muted);
+  color: var(--text-muted, #687480);
   font-weight: 500;
+}
+
+[data-theme="dark"] .rq-lang-opt-eng {
+  color: #94a3b8;
+}
+
+.rq-lang-empty {
+  padding: 18px 12px;
+  text-align: center;
+  font-size: 0.84rem;
+  color: var(--text-muted, #687480);
 }
 
 /* ── Native Indic & Urdu Font Fallbacks ───────────────────────────────────── */
@@ -466,15 +521,39 @@ html:not([lang="en"]) body {
     "Segoe UI", system-ui, sans-serif;
 }
 
-html[lang="ur"] body {
-  font-family: "Noto Nastaliq Urdu", "Segoe UI", Tahoma, Arial, sans-serif;
+html[lang="ur"] body,
+html[lang="ks"] body,
+html[lang="sd"] body {
+  font-family: "Noto Nastaliq Urdu", "Noto Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
   line-height: 1.85;
 }
 
-/* ── RTL Support (Urdu & RTL scripts) ─────────────────────────────────────── */
+html[lang="mni"] body {
+  font-family: "Noto Sans Meetei Mayek", "Inter", system-ui, sans-serif;
+}
+
+html[lang="sat"] body {
+  font-family: "Noto Sans Ol Chiki", "Inter", system-ui, sans-serif;
+}
+
+/* ── RTL Support (Urdu, Kashmiri, Sindhi) ─────────────────────────────────── */
 [dir="rtl"] .sidebar {
   border-right: none;
   border-left: 1px solid var(--border-color);
+}
+
+[dir="rtl"] .sidebar-link,
+[dir="rtl"] .form-group label,
+[dir="rtl"] .card,
+[dir="rtl"] .rq-lang-modal {
+  text-align: right;
+}
+
+[dir="rtl"] input,
+[dir="rtl"] textarea,
+[dir="rtl"] select {
+  text-align: right;
+  direction: rtl;
 }
 
 [dir="rtl"] .rq-lang-menu {
@@ -504,6 +583,22 @@ html[lang="ur"] body {
 
 [dir="rtl"] .lp-faq-btn {
   text-align: right;
+}
+
+[dir="rtl"] .srp-ba-arrow {
+  display: inline-block;
+  transform: scaleX(-1);
+}
+
+@media (max-width: 900px) {
+  [dir="rtl"] .sidebar {
+    left: auto;
+    right: 0;
+    transform: translateX(100%);
+  }
+  [dir="rtl"] .sidebar.is-open {
+    transform: translateX(0);
+  }
 }
 
 @media (max-width: 640px) {

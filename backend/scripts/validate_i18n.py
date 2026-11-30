@@ -42,16 +42,18 @@ def validate() -> dict:
 
     missing_in_en = sorted(html_keys - set(en_keys.keys()))
 
-    # Remaining languages extend hi via REMAINING_LANG_OVERRIDES
+    # Remaining languages extend hi (or ur for Perso-Arabic ks, sd)
     hi_keys = extract_block("TRANSLATIONS", "hi", content)
+    ur_keys = extract_block("TRANSLATIONS", "ur", content)
+    hi_phrases = extract_block("UI_PHRASES", "hi", content)
+    ur_phrases = extract_block("UI_PHRASES", "ur", content)
     report_rows = []
     for code, name, native, direction in langs:
         explicit = extract_block("TRANSLATIONS", code, content)
         if not explicit and code in {"ne", "sa", "kok", "mai", "doi", "brx", "ks", "sd", "mni", "sat"}:
-            # Extends hi
             ov_m = re.search(rf"\b{code}:\s*\{{(.*?)\}}", content)
             ov = dict(re.findall(r'"([^"]+)"\s*:\s*"([^"]*)"', ov_m.group(1))) if ov_m else {}
-            merged = dict(hi_keys)
+            merged = dict(ur_keys if code in {"ks", "sd"} else hi_keys)
             merged.update(ov)
         else:
             merged = explicit
@@ -60,6 +62,15 @@ def validate() -> dict:
         core_pct = round((len(en_keys) - len(missing_keys)) / len(en_keys) * 100) if en_keys else 0
 
         phrases = extract_block("UI_PHRASES", code, content)
+        if not phrases and code in {"ne", "sa", "kok", "mai", "doi", "brx", "ks", "sd", "mni", "sat"}:
+            p_sec = re.search(r"const\s+REMAINING_UI_PHRASE_OVERRIDES\s*=\s*\{(.*?)\n\s*\};", content, re.DOTALL)
+            p_ov = {}
+            if p_sec:
+                pm = re.search(rf"\b{code}:\s*\{{(.*?)\}}", p_sec.group(1))
+                if pm:
+                    p_ov = dict(re.findall(r'"([^"]+)"\s*:\s*"([^"]*)"', pm.group(1)))
+            phrases = dict(ur_phrases if code in {"ks", "sd"} else hi_phrases)
+            phrases.update(p_ov)
         phrase_pct = 100 if code == "en" else (round(len(phrases) / len(te_phrases) * 100) if te_phrases else 0)
 
         report_rows.append(

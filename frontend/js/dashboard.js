@@ -154,6 +154,15 @@ document.addEventListener("DOMContentLoaded", () => {
       btn.classList.toggle("is-active", btn.getAttribute("data-view-target") === targetView);
     });
 
+    document.querySelectorAll(".sidebar-nav .sidebar-link").forEach((link) => {
+      const href = (link.getAttribute("href") || "").toLowerCase();
+      if (targetView === "overview") {
+        link.classList.toggle("is-active", href === "dashboard.html");
+      } else {
+        link.classList.toggle("is-active", href === `dashboard.html#${targetView}`);
+      }
+    });
+
     closeSidebar();
   }
 
@@ -504,8 +513,14 @@ document.addEventListener("DOMContentLoaded", () => {
   loadDashboardFromDb();
 
   const validHashViews = ["overview", "history", "profile", "settings"];
-  const initialHash = window.location.hash.replace("#", "").toLowerCase();
-  if (validHashViews.includes(initialHash)) {
-    switchView(initialHash);
+  function syncViewFromHash() {
+    const hashView = window.location.hash.replace("#", "").toLowerCase();
+    if (validHashViews.includes(hashView)) {
+      switchView(hashView);
+    } else if (!hashView) {
+      switchView("overview");
+    }
   }
+  syncViewFromHash();
+  window.addEventListener("hashchange", syncViewFromHash);
 });
