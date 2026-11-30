@@ -1,6 +1,9 @@
 # Core web framework
 Flask>=3.0.0
 
+# Production WSGI server (Linux/Unix hosting)
+gunicorn>=22.0.0
+
 # Environment variable management
 python-dotenv>=1.0.0
 
