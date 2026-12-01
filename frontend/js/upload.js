@@ -304,8 +304,10 @@ document.addEventListener("DOMContentLoaded", () => {
             "Failed to extract text from the uploaded PDF. Please try another file.";
           showError(message);
           if (selectedStatus) {
-            selectedStatus.textContent = "Extraction Failed";
+            selectedStatus.textContent =
+              payload && payload.code === "not_a_resume" ? "Not a Resume PDF" : "Extraction Failed";
           }
+          if (fileInput) fileInput.value = "";
           return;
         }
 

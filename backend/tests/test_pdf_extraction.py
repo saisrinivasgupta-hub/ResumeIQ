@@ -144,7 +144,7 @@ def test_no_extractable_text_pdf_rejected(client):
 
 
 def test_little_extractable_text_returns_warning(client):
-    minimal_pdf = make_pdf_bytes(["John Doe"])
+    minimal_pdf = make_pdf_bytes(["John Doe\nSkills: Python\nEducation: B.Tech"])
     response = client.post(
         "/api/extract-pdf",
         data={"file": (io.BytesIO(minimal_pdf), "minimal.pdf")},
@@ -154,7 +154,7 @@ def test_little_extractable_text_returns_warning(client):
     assert response.status_code == 200
     payload = response.get_json()
     assert payload["success"] is True
-    assert payload["word_count"] == 2
+    assert payload["word_count"] == 6
     assert payload["warning"] is not None
     assert "Very little text" in payload["warning"]
 
@@ -163,7 +163,7 @@ def test_temp_files_are_cleaned_up(client):
     temp_dir = tempfile.gettempdir()
     before_pdfs = {f for f in os.listdir(temp_dir) if f.endswith(".pdf")}
 
-    pdf_bytes = make_pdf_bytes(["Temporary file cleanup check with enough words for normal extraction."])
+    pdf_bytes = make_pdf_bytes(["Aarav Sharma\nEducation: B.Tech CSE\nSkills: Python, Flask, SQLite\nProjects: Cleanup Check App"])
     response = client.post(
         "/api/extract-pdf",
         data={"file": (io.BytesIO(pdf_bytes), "cleanup.pdf")},

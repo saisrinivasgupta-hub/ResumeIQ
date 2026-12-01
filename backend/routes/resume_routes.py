@@ -5,7 +5,7 @@ import tempfile
 from flask import Blueprint, current_app, jsonify, request
 from werkzeug.utils import secure_filename
 
-from services.ai_analyzer import AiAnalysisError, analyze_resume_text
+from services.ai_analyzer import MAX_RESUME_TEXT_CHARS, AiAnalysisError, analyze_resume_text
 from services.history_db import (
     HistoryDatabaseError,
     delete_analysis,
@@ -41,6 +41,7 @@ from services.resume_improver import (
     analyze_resume_improvement,
     improve_section,
 )
+from services.resume_validator import ResumeValidationError, validate_resume_content
 
 resume_bp = Blueprint("resume", __name__, url_prefix="/api")
 
@@ -81,6 +82,7 @@ def extract_pdf():
             uploaded_file.save(temp_file)
 
         result = extract_text_from_pdf(temp_path, max_bytes=max_bytes)
+        validate_resume_content(result.extracted_text)
 
         return (
             jsonify(
@@ -96,6 +98,8 @@ def extract_pdf():
             ),
             200,
         )
+    except ResumeValidationError as exc:
+        return jsonify({"success": False, "error": exc.message, "code": exc.code}), exc.status_code
     except PdfExtractionError as exc:
         return jsonify({"success": False, "error": exc.message}), exc.status_code
     except Exception:
@@ -139,6 +143,8 @@ def analyze_resume():
     filename = secure_filename(str(payload.get("filename") or "resume.pdf")) or "resume.pdf"
 
     try:
+        if isinstance(resume_text, str) and resume_text.strip() and len(resume_text.strip()) <= MAX_RESUME_TEXT_CHARS:
+            validate_resume_content(resume_text)
         report = analyze_resume_text(resume_text)
         db_path = current_app.config.get("DATABASE_PATH")
         saved_record = save_analysis(
@@ -159,6 +165,8 @@ def analyze_resume():
             ),
             200,
         )
+    except ResumeValidationError as exc:
+        return jsonify({"success": False, "error": exc.message, "code": exc.code}), exc.status_code
     except AiAnalysisError as exc:
         return (
             jsonify(
@@ -200,13 +208,18 @@ def skills_gap_endpoint():
         return jsonify({"success": False, "error": "Request body must be valid JSON.", "code": "invalid_json"}), 400
 
     try:
+        resume_text = payload.get("resume_text", "")
+        if isinstance(resume_text, str) and resume_text.strip():
+            validate_resume_content(resume_text)
         result = analyze_skills_gap(
-            resume_text=payload.get("resume_text", ""),
+            resume_text=resume_text,
             target_role=payload.get("target_role", ""),
             custom_role_title=payload.get("custom_role_title", ""),
             custom_skills=payload.get("custom_skills", ""),
         )
         return jsonify({"success": True, "analysis": result}), 200
+    except ResumeValidationError as exc:
+        return jsonify({"success": False, "error": exc.message, "code": exc.code}), exc.status_code
     except SkillMatcherError as exc:
         return jsonify({"success": False, "error": exc.message, "code": exc.code}), exc.status_code
     except Exception:
@@ -224,12 +237,17 @@ def job_match_endpoint():
         return jsonify({"success": False, "error": "Request body must be valid JSON.", "code": "invalid_json"}), 400
 
     try:
+        resume_text = payload.get("resume_text", "")
+        if isinstance(resume_text, str) and resume_text.strip():
+            validate_resume_content(resume_text)
         result = match_job_description(
-            resume_text=payload.get("resume_text", ""),
+            resume_text=resume_text,
             job_description=payload.get("job_description", ""),
             job_title=payload.get("job_title", ""),
         )
         return jsonify({"success": True, "match": result}), 200
+    except ResumeValidationError as exc:
+        return jsonify({"success": False, "error": exc.message, "code": exc.code}), exc.status_code
     except SkillMatcherError as exc:
         return jsonify({"success": False, "error": exc.message, "code": exc.code}), exc.status_code
     except Exception:
@@ -247,8 +265,13 @@ def job_recommendations_endpoint():
         return jsonify({"success": False, "error": "Request body must be valid JSON.", "code": "invalid_json"}), 400
 
     try:
-        result = get_job_recommendations(resume_text=payload.get("resume_text", ""))
+        resume_text = payload.get("resume_text", "")
+        if isinstance(resume_text, str) and resume_text.strip():
+            validate_resume_content(resume_text)
+        result = get_job_recommendations(resume_text=resume_text)
         return jsonify({"success": True, "data": result}), 200
+    except ResumeValidationError as exc:
+        return jsonify({"success": False, "error": exc.message, "code": exc.code}), exc.status_code
     except SkillMatcherError as exc:
         return jsonify({"success": False, "error": exc.message, "code": exc.code}), exc.status_code
     except Exception:
@@ -267,8 +290,13 @@ def resume_improvement_endpoint():
         return jsonify({"success": False, "error": "Request body must be valid JSON.", "code": "invalid_json"}), 400
 
     try:
-        result = analyze_resume_improvement(resume_text=payload.get("resume_text", ""))
+        resume_text = payload.get("resume_text", "")
+        if isinstance(resume_text, str) and resume_text.strip():
+            validate_resume_content(resume_text)
+        result = analyze_resume_improvement(resume_text=resume_text)
         return jsonify({"success": True, "data": result}), 200
+    except ResumeValidationError as exc:
+        return jsonify({"success": False, "error": exc.message, "code": exc.code}), exc.status_code
     except SkillMatcherError as exc:
         return jsonify({"success": False, "error": exc.message, "code": exc.code}), exc.status_code
     except Exception:
@@ -286,11 +314,16 @@ def improve_section_endpoint():
         return jsonify({"success": False, "error": "Request body must be valid JSON.", "code": "invalid_json"}), 400
 
     try:
+        resume_text = payload.get("resume_text", "")
+        if isinstance(resume_text, str) and resume_text.strip():
+            validate_resume_content(resume_text)
         result = improve_section(
-            resume_text=payload.get("resume_text", ""),
+            resume_text=resume_text,
             section_name=payload.get("section_name", ""),
         )
         return jsonify({"success": True, "data": result}), 200
+    except ResumeValidationError as exc:
+        return jsonify({"success": False, "error": exc.message, "code": exc.code}), exc.status_code
     except SkillMatcherError as exc:
         return jsonify({"success": False, "error": exc.message, "code": exc.code}), exc.status_code
     except Exception:
